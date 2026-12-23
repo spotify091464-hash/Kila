@@ -11,8 +11,8 @@
 <style>
 :root{
   --bg-1:#0b070d; --bg-2:#190b1d; --bg-deep:#060307;
-  --surface:rgba(24,11,29,.68); --surface-strong:rgba(20,8,25,.9);
-  --hairline:rgba(243,183,196,.2); --hairline-strong:rgba(243,183,196,.42);
+  --surface:rgba(24,11,29,.72); --surface-strong:rgba(20,8,25,.92);
+  --hairline:rgba(243,183,196,.2); --hairline-strong:rgba(243,183,196,.44);
   --accent:#ff4d7d; --accent-2:#f7b9c7; --gold:#e8c3ad; --champagne:#f9e0cf;
   --text:#fcf3f5; --muted:#c9a5b0; --glow:rgba(255,77,125,.42);
   --radius:22px;
@@ -21,13 +21,13 @@
   --font-ui:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
 }
 body[data-theme="gold"]{
-  --bg-1:#0c0804; --bg-2:#1e1408; --surface:rgba(31,20,9,.72); --surface-strong:rgba(26,16,7,.93);
+  --bg-1:#0c0804; --bg-2:#1e1408; --surface:rgba(31,20,9,.74); --surface-strong:rgba(26,16,7,.94);
   --hairline:rgba(232,195,173,.24); --hairline-strong:rgba(232,195,173,.48);
   --accent:#e5b85c; --accent-2:#ffe8b5; --gold:#d4af37; --champagne:#fff3d6;
   --text:#fffaf0; --muted:#d4be9b; --glow:rgba(229,184,92,.42);
 }
 body[data-theme="berry"]{
-  --bg-1:#070812; --bg-2:#160d29; --surface:rgba(22,13,41,.72); --surface-strong:rgba(16,9,31,.93);
+  --bg-1:#070812; --bg-2:#160d29; --surface:rgba(22,13,41,.74); --surface-strong:rgba(16,9,31,.94);
   --hairline:rgba(200,120,255,.24); --hairline-strong:rgba(215,145,255,.48);
   --accent:#c85cff; --accent-2:#ff9de0; --gold:#c4abff; --champagne:#f1e4ff;
   --text:#fbf6ff; --muted:#bda7db; --glow:rgba(200,92,255,.42);
@@ -62,7 +62,7 @@ button{cursor:pointer;border:none;background:none;}
 
 .app-shell{
   position:relative;z-index:2;width:100%;max-width:480px;min-height:100svh;margin:0 auto;
-  padding:calc(14px + env(safe-area-inset-top)) 16px calc(112px + env(safe-area-inset-bottom));
+  padding:calc(14px + env(safe-area-inset-top)) 16px calc(116px + env(safe-area-inset-bottom));
   display:flex;flex-direction:column;gap:22px;
 }
 @media (min-width:540px){
@@ -234,7 +234,7 @@ button{cursor:pointer;border:none;background:none;}
   font-size:.98rem;color:var(--muted);padding:0 8px;
 }
 
-/* 10-PHOTO GALLERY (FIXED: NO OVERLAY, FULL CENTERED PHOTO) */
+/* 10-PHOTO GALLERY */
 .gallery-frame{
   position:relative;width:100%;aspect-ratio:4/5;max-height:520px;
   border-radius:22px;overflow:hidden;background:#0d040e;
@@ -344,7 +344,7 @@ button{cursor:pointer;border:none;background:none;}
 .music-pill:not(.playing) .eq-bars i{animation-play-state:paused;height:5px;opacity:.4;}
 @keyframes eq{0%,100%{height:5px;}50%{height:15px;}}
 .music-panel{
-  display:none;width:min(280px,84vw);padding:12px 14px;border-radius:16px;
+  display:none;width:min(288px,86vw);padding:12px 14px;border-radius:16px;
   background:var(--surface-strong);border:1px solid var(--hairline-strong);
   backdrop-filter:blur(18px);box-shadow:0 18px 46px rgba(0,0,0,.72);
 }
@@ -426,7 +426,7 @@ button{cursor:pointer;border:none;background:none;}
 .studio-thumb{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--hairline);background:#130615;}
 .studio-thumb img{width:100%;height:100%;object-fit:cover;}
 .qr-box{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--hairline);margin:10px 0;}
-.qr-box svg{border-radius:10px;background:#fff;padding:6px;width:180px;height:180px;}
+.qr-box canvas{width:200px;height:200px;border-radius:10px;background:#fff;padding:6px;}
 .hint-text{font-size:.74rem;color:var(--muted);line-height:1.55;margin-top:6px;}
 </style>
 </head>
@@ -476,7 +476,7 @@ button{cursor:pointer;border:none;background:none;}
   <section class="hero-card">
     <div class="hero-ornament">✨ ❤️ ✨</div>
     <h2 class="hero-heading" id="heroHeading">A Little Secret Between Us</h2>
-    <p class="hero-copy" id="heroCopy">Four sealed letters written only for you. Tap each one to reveal the words my heart has been holding.</p>
+    <p class="hero-copy" id="heroCopy">Three special messages and one final declaration written only for you. Tap each sealed envelope to open.</p>
   </section>
 
   <!-- 4 SEALED LETTERS -->
@@ -535,7 +535,7 @@ button{cursor:pointer;border:none;background:none;}
     <div class="finale-emblem">❤️</div>
     <h2 class="finale-title" id="finaleTitle">My Heart Is Yours</h2>
     <div class="typewriter-box" id="typewriterBox"><span id="typewriterText"></span><span class="cursor"></span></div>
-    <div class="finale-signoff" id="finaleSignoff">Forever yours ❤️</div>
+    <div class="finale-signoff" id="finaleSignoff">የኔ ፍቅር ❤️</div>
     <div class="finale-actions">
       <button class="btn-vip" id="replayConfettiBtn">Celebrate ✨</button>
       <button class="btn-ghost" id="startOverBtn">↺ Start Over</button>
@@ -543,10 +543,10 @@ button{cursor:pointer;border:none;background:none;}
   </section>
 </main>
 
-<!-- MUSIC DOCK -->
+<!-- MUSIC DOCK (ALWAYS VISIBLE) -->
 <div class="music-dock">
   <div class="music-panel" id="musicPanel">
-    <div class="music-name" id="musicTrackName">♪ Our Song</div>
+    <div class="music-name" id="musicTrackName">♪ song.mp3</div>
     <div class="music-row">
       <span id="musicCurTime">0:00</span>
       <input type="range" id="musicSeek" min="0" max="100" value="0" step="0.1">
@@ -554,7 +554,7 @@ button{cursor:pointer;border:none;background:none;}
     </div>
     <div class="music-row" style="margin-top:8px;">
       <button id="musicMuteBtn">🔊</button>
-      <input type="range" id="musicVol" min="0" max="1" step="0.01" value="0.75">
+      <input type="range" id="musicVol" min="0" max="1" step="0.01" value="0.8">
       <button id="musicLoopBtn">🔁</button>
     </div>
   </div>
@@ -564,7 +564,7 @@ button{cursor:pointer;border:none;background:none;}
   </div>
 </div>
 
-<!-- HIDDEN VIDEO FILE INPUT -->
+<!-- HIDDEN VIDEO INPUT -->
 <input type="file" id="videoUploadInput" accept="video/*" hidden>
 
 <!-- LETTER MODAL -->
@@ -601,7 +601,8 @@ button{cursor:pointer;border:none;background:none;}
       <button class="studio-tab active" data-stab="general">General</button>
       <button class="studio-tab" data-stab="letters">4 Letters</button>
       <button class="studio-tab" data-stab="media">Photos &amp; Video</button>
-      <button class="studio-tab" data-stab="share">Share &amp; Export</button>
+      <button class="studio-tab" data-stab="music">Music (song.mp3)</button>
+      <button class="studio-tab" data-stab="share">Real QR &amp; Share</button>
     </div>
 
     <div class="studio-panel active" id="spanel-general">
@@ -643,25 +644,39 @@ button{cursor:pointer;border:none;background:none;}
       </label>
       <div class="studio-photo-grid" id="studioPhotoGrid"></div>
       <button class="studio-btn secondary" id="resetGalleryBtn" style="margin-top:10px;">↺ Reset to image/1..10.jpg</button>
+    </div>
 
-      <hr style="border:none;border-top:1px solid var(--hairline);margin:14px 0;">
-      <p class="hint-text">🎵 ሙዚቃ ከ <b>music/song.mp3</b> በራሱ ይጫናል። ወይም ከስልክዎ ይምረጡ፦</p>
+    <div class="studio-panel" id="spanel-music">
+      <p class="hint-text">
+        🎵 <b>song.mp3</b> ን ከ <b>index.html</b> አጠገብ (root) ወይም በ <b>music/song.mp3</b> ውስጥ ያስቀምጡ።
+        እንዲሁም ከታች ካለው ቁልፍ ከስልክዎ በቀጥታ መጫን ይችላሉ።
+      </p>
       <label class="upload-box">
         <input type="file" id="musicUploadInput" accept="audio/*" hidden>
-        <span>♪ Upload Custom Music File</span>
+        <span>♪ Choose song.mp3 from Phone</span>
       </label>
-      <div class="hint-text" id="studioMusicStatus">No custom music uploaded.</div>
+      <label class="field"><span>ወይም የፋይል ስም በግልጽ ይጻፉ (Auto-play on tap)</span>
+        <input type="text" id="cfgMusicPath" placeholder="song.mp3 or music/song.mp3">
+      </label>
+      <button class="studio-btn secondary" id="saveMusicPathBtn">Save Music Filename</button>
+      <div class="hint-text" id="studioMusicStatus" style="margin-top:10px;">Status: checking song.mp3…</div>
     </div>
 
     <div class="studio-panel" id="spanel-share">
-      <label class="field"><span>Share URL</span><input type="text" id="shareUrlInput"></label>
+      <p class="hint-text" style="margin-bottom:8px;">
+        ⚠️ <b>Real QR Code:</b> ድረ-ገጹን በነፃ ሆስቲንግ (Netlify Drop / GitHub Pages) ላይ ማስቀመጥ ያስፈልጋል፤
+        ከዚያ የሆስቲንግ ሊንኩን ከታች አስገብተው <b>Generate Real QR</b> ይንኩ።
+      </p>
+      <label class="field"><span>Your Hosted Page URL (https://…)</span>
+        <input type="text" id="shareUrlInput" placeholder="https://your-site.netlify.app/">
+      </label>
       <div style="display:flex;gap:8px;">
-        <button class="studio-btn secondary" id="generateHashUrlBtn" style="flex:1;">Encode Hash</button>
-        <button class="studio-btn" id="copyShareUrlBtn" style="flex:1;">Copy URL</button>
+        <button class="studio-btn" id="generateRealQrBtn" style="flex:1;">Generate Real QR</button>
+        <button class="studio-btn secondary" id="copyShareUrlBtn" style="flex:1;">Copy URL</button>
       </div>
       <div class="qr-box">
-        <svg id="qrSvg" viewBox="0 0 250 250" width="180" height="180"></svg>
-        <span class="hint-text">Scan to open on another phone</span>
+        <canvas id="qrCanvas" width="250" height="250"></canvas>
+        <span class="hint-text" id="qrStatusText">Real offline QR Code (scannable)</span>
       </div>
       <button class="studio-btn" id="exportStandaloneBtn">⬇ Download Standalone index.html</button>
       <p class="hint-text" id="exportStatusText"></p>
@@ -673,7 +688,250 @@ button{cursor:pointer;border:none;background:none;}
 
 <script>
 /* =========================================================
-   DEFAULT CONFIG — WITH YOUR EXACT 3 MESSAGES
+   REAL OFFLINE QR CODE ENCODER (BYTE MODE, VERSIONS 1–6, ECC L)
+   ========================================================= */
+const QR = (function(){
+  const EXP = new Uint8Array(512);
+  const LOG = new Uint8Array(256);
+  let x = 1;
+  for (let i = 0; i < 255; i++){
+    EXP[i] = x; LOG[x] = i;
+    x <<= 1;
+    if (x & 0x100) x ^= 0x11D;
+  }
+  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+  function mul(a, b){ return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
+
+  // Capacity (data codewords) & ECC per block for Version 1..6, ECC Level L
+  const VERSIONS = [
+    null,
+    { size: 21, dataCw: 19, eccPerBlock: 7,  blocks: 1, align: [] },
+    { size: 25, dataCw: 34, eccPerBlock: 10, blocks: 1, align: [6, 18] },
+    { size: 29, dataCw: 55, eccPerBlock: 15, blocks: 1, align: [6, 22] },
+    { size: 33, dataCw: 80, eccPerBlock: 20, blocks: 1, align: [6, 26] },
+    { size: 37, dataCw: 108,eccPerBlock: 26, blocks: 1, align: [6, 30] },
+    { size: 41, dataCw: 136,eccPerBlock: 18, blocks: 2, align: [6, 34] }
+  ];
+
+  function chooseVersion(byteLen){
+    for (let v = 1; v <= 6; v++){
+      const cap = VERSIONS[v].dataCw;
+      // 4 bits mode + 8 bits length + data + 4 bits terminator
+      const totalBits = 4 + 8 + byteLen * 8 + 4;
+      if (totalBits <= cap * 8) return v;
+    }
+    return 6;
+  }
+
+  function encode(text){
+    const bytes = new TextEncoder().encode(text);
+    const v = chooseVersion(bytes.length);
+    const spec = VERSIONS[v];
+    const size = spec.size;
+
+    // Bitstream
+    const bits = [];
+    function push(val, n){ for (let i = n - 1; i >= 0; i--) bits.push((val >> i) & 1); }
+    push(4, 4); // Byte mode
+    push(bytes.length, 8);
+    for (const b of bytes) push(b, 8);
+    const maxBits = spec.dataCw * 8;
+    const term = Math.min(4, maxBits - bits.length);
+    push(0, term);
+    while (bits.length % 8 !== 0) bits.push(0);
+
+    const dataCw = [];
+    for (let i = 0; i < bits.length; i += 8){
+      let byte = 0;
+      for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+      dataCw.push(byte);
+    }
+    const padBytes = [0xEC, 0x11];
+    let pi = 0;
+    while (dataCw.length < spec.dataCw){
+      dataCw.push(padBytes[pi % 2]); pi++;
+    }
+
+    // Split into blocks
+    const numBlocks = spec.blocks;
+    const blockLen = Math.floor(spec.dataCw / numBlocks);
+    const blocks = [];
+    for (let b = 0; b < numBlocks; b++){
+      blocks.push(dataCw.slice(b * blockLen, (b + 1) * blockLen));
+    }
+
+    // Reed-Solomon per block
+    function rsEncode(data, eccLen){
+      const gen = [1];
+      for (let i = 0; i < eccLen; i++){
+        const next = new Array(gen.length + 1).fill(0);
+        for (let j = 0; j < gen.length; j++){
+          next[j] ^= gen[j];
+          next[j + 1] ^= mul(gen[j], EXP[i]);
+        }
+        gen.length = 0; gen.push(...next);
+      }
+      const res = [...data, ...new Array(eccLen).fill(0)];
+      for (let i = 0; i < data.length; i++){
+        const factor = res[i];
+        if (factor !== 0){
+          for (let j = 0; j < gen.length; j++){
+            res[i + j] ^= mul(gen[j], factor);
+          }
+        }
+      }
+      return res.slice(data.length);
+    }
+
+    const eccBlocks = blocks.map(b => rsEncode(b, spec.eccPerBlock));
+
+    // Interleave codewords
+    const finalCw = [];
+    for (let i = 0; i < blockLen; i++){
+      for (let b = 0; b < numBlocks; b++) finalCw.push(blocks[b][i]);
+    }
+    for (let i = 0; i < spec.eccPerBlock; i++){
+      for (let b = 0; b < numBlocks; b++) finalCw.push(eccBlocks[b][i]);
+    }
+
+    // Build matrix
+    const matrix = Array.from({ length: size }, () => new Array(size).fill(0));
+    const reserved = Array.from({ length: size }, () => new Array(size).fill(false));
+
+    function setFunc(r, c, val){
+      if (r >= 0 && r < size && c >= 0 && c < size){
+        matrix[r][c] = val ? 1 : 0;
+        reserved[r][c] = true;
+      }
+    }
+
+    // Finder + separators
+    function drawFinder(r0, c0){
+      for (let r = -1; r <= 7; r++){
+        for (let c = -1; c <= 7; c++){
+          const rr = r0 + r, cc = c0 + c;
+          if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+          const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+          const dark = inBox && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+          setFunc(rr, cc, dark);
+        }
+      }
+    }
+    drawFinder(0, 0);
+    drawFinder(0, size - 7);
+    drawFinder(size - 7, 0);
+
+    // Alignment patterns
+    for (const r of spec.align){
+      for (const c of spec.align){
+        if (reserved[r][c]) continue;
+        for (let dr = -2; dr <= 2; dr++){
+          for (let dc = -2; dc <= 2; dc++){
+            const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+            setFunc(r + dr, c + dc, dark);
+          }
+        }
+      }
+    }
+
+    // Timing
+    for (let i = 8; i < size - 8; i++){
+      if (!reserved[6][i]) setFunc(6, i, i % 2 === 0);
+      if (!reserved[i][6]) setFunc(i, 6, i % 2 === 0);
+    }
+
+    // Dark module
+    setFunc(size - 8, 8, true);
+
+    // Reserve format info areas
+    for (let i = 0; i < 9; i++){
+      if (!reserved[8][i]) setFunc(8, i, false);
+      if (!reserved[i][8]) setFunc(i, 8, false);
+    }
+    for (let i = size - 8; i < size; i++){
+      if (!reserved[8][i]) setFunc(8, i, false);
+      if (!reserved[i][8]) setFunc(i, 8, false);
+    }
+
+    // Format info: ECC L (01) + Mask 0 (000) = 01000
+    // BCH(15,5) with poly 0x537, XOR 0x5412
+    let fmt = (1 << 3) | 0; // 01000 = 8
+    let rem = fmt << 10;
+    for (let i = 14; i >= 10; i--){
+      if (rem & (1 << i)) rem ^= 0x537 << (i - 10);
+    }
+    const fmtBits = ((fmt << 10) | rem) ^ 0x5412;
+
+    // Place format bits around top-left & split
+    const coords1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+    for (let i = 0; i < 15; i++){
+      const bit = ((fmtBits >> (14 - i)) & 1) === 1;
+      const [r, c] = coords1[i];
+      setFunc(r, c, bit);
+      if (i < 8){
+        setFunc(size - 1 - i, 8, bit);
+      } else {
+        setFunc(8, size - 15 + i, bit);
+      }
+    }
+
+    // Place data bits
+    const fullBits = [];
+    for (const byte of finalCw){
+      for (let i = 7; i >= 0; i--) fullBits.push((byte >> i) & 1);
+    }
+    let bi = 0, up = true;
+    for (let col = size - 1; col > 0; col -= 2){
+      if (col === 6) col--;
+      for (let row = 0; row < size; row++){
+        const r = up ? size - 1 - row : row;
+        for (let dc = 0; dc < 2; dc++){
+          const c = col - dc;
+          if (reserved[r][c]) continue;
+          const bit = bi < fullBits.length ? fullBits[bi++] : 0;
+          matrix[r][c] = bit;
+        }
+      }
+      up = !up;
+    }
+
+    // Apply Mask 0: (r + c) % 2 === 0
+    for (let r = 0; r < size; r++){
+      for (let c = 0; c < size; c++){
+        if (!reserved[r][c] && ((r + c) % 2 === 0)){
+          matrix[r][c] ^= 1;
+        }
+      }
+    }
+
+    return { size, matrix };
+  }
+
+  return { encode };
+})();
+
+function drawRealQR(canvasEl, text){
+  const { size, matrix } = QR.encode(text || 'https://example.com');
+  const ctx = canvasEl.getContext('2d');
+  const W = canvasEl.width, H = canvasEl.height;
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
+  const margin = 2;
+  const total = size + margin * 2;
+  const cell = Math.floor(W / total);
+  const offset = Math.floor((W - cell * total) / 2) + cell * margin;
+  ctx.fillStyle = '#0b070d';
+  for (let r = 0; r < size; r++){
+    for (let c = 0; c < size; c++){
+      if (matrix[r][c]){
+        ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
+      }
+    }
+  }
+}
+
+/* =========================================================
+   DEFAULT CONFIG (YOUR EXACT 3 MESSAGES + 4TH CARD)
    ========================================================= */
 const CONFIG = {
   recipientName: 'My Love',
@@ -681,7 +939,6 @@ const CONFIG = {
   lockSub: 'Locked by fate — tap to unlock',
   pin: '',
   theme: 'rose',
-
   heroHeading: 'A Little Secret Between Us',
   heroCopy: 'Three special messages and one final declaration written only for you. Tap each sealed envelope to open.',
 
@@ -720,13 +977,20 @@ const CONFIG = {
     'image/1.jpg','image/2.jpg','image/3.jpg','image/4.jpg','image/5.jpg',
     'image/6.jpg','image/7.jpg','image/8.jpg','image/9.jpg','image/10.jpg'
   ],
-  videoCandidates: ['video/1.mp4','video/video.mp4','video/1.webm','video/1.mov'],
-  musicCandidates: ['music/song.mp3','music/music.mp3','music/1.mp3','music/audio.mp3']
+  videoCandidates: ['video/1.mp4','video/video.mp4','1.mp4','video/1.webm','video/1.mov'],
+
+  musicPath: 'song.mp3',
+  musicCandidates: [
+    'song.mp3', './song.mp3', 'music/song.mp3', 'Music/song.mp3',
+    'music.mp3', '1.mp3', 'music/1.mp3', 'song.MP3', 'music/song.MP3',
+    'audio/song.mp3', 'songs/song.mp3'
+  ]
 };
 
 /* =========================================================
-   PLACEHOLDER SVG & HELPERS
+   HELPERS + INDEXEDDB FOR LARGE MEDIA (song.mp3 / video / photos)
    ========================================================= */
+function $(id){ return document.getElementById(id); }
 function makePlaceholderPhoto(label, hue = 340){
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750">
     <defs>
@@ -744,7 +1008,6 @@ function makePlaceholderPhoto(label, hue = 340){
 }
 const FALLBACK_IMG = makePlaceholderPhoto('Our Memory', 340);
 
-function $(id){ return document.getElementById(id); }
 function attachFallback(imgEl, label){
   imgEl.onerror = () => {
     imgEl.onerror = null;
@@ -757,54 +1020,67 @@ function fmtTime(sec){
   const s = Math.floor(sec % 60);
   return m + ':' + (s < 10 ? '0' : '') + s;
 }
-function encodeBase64Url(str){
-  const bytes = new TextEncoder().encode(str);
-  let bin = '';
-  bytes.forEach(b => bin += String.fromCharCode(b));
-  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-}
-function decodeBase64Url(b64){
-  const pad = b64.length % 4 ? '='.repeat(4 - (b64.length % 4)) : '';
-  const norm = b64.replace(/-/g,'+').replace(/_/g,'/') + pad;
-  const bin = atob(norm);
-  const bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return new TextDecoder().decode(bytes);
-}
-function readFileAsDataURL(file){
+
+// IndexedDB wrapper
+const DB_NAME = 'vipLoveMediaDB', DB_VER = 1;
+let idb = null;
+function openIDB(){
   return new Promise(resolve => {
-    const r = new FileReader();
-    r.onload = () => resolve(r.result);
-    r.readAsDataURL(file);
+    const req = indexedDB.open(DB_NAME, DB_VER);
+    req.onupgradeneeded = e => {
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains('media')) d.createObjectStore('media', { keyPath: 'key' });
+    };
+    req.onsuccess = e => { idb = e.target.result; resolve(idb); };
+    req.onerror = () => resolve(null);
+  });
+}
+function idbGet(key){
+  return new Promise(resolve => {
+    if (!idb) return resolve(null);
+    const r = idb.transaction('media','readonly').objectStore('media').get(key);
+    r.onsuccess = () => resolve(r.result ? r.result.value : null);
+    r.onerror = () => resolve(null);
+  });
+}
+function idbSet(key, value){
+  return new Promise(resolve => {
+    if (!idb) return resolve();
+    const r = idb.transaction('media','readwrite').objectStore('media').put({ key, value });
+    r.onsuccess = () => resolve();
+    r.onerror = () => resolve();
+  });
+}
+function idbDel(key){
+  return new Promise(resolve => {
+    if (!idb) return resolve();
+    const r = idb.transaction('media','readwrite').objectStore('media').delete(key);
+    r.onsuccess = () => resolve();
+    r.onerror = () => resolve();
   });
 }
 
 /* =========================================================
-   STATE & LOCALSTORAGE
+   STATE
    ========================================================= */
-const STORAGE_KEY = 'vip_love_surprise_v3';
+const STORAGE_KEY = 'vip_love_surprise_v4';
 let state = {
   config: structuredClone(CONFIG),
   opened: [false, false, false, false],
   customGallery: [],
-  customMusicDataUrl: '',
   customMusicName: '',
-  customVideoDataUrl: '',
-  customVideoName: ''
+  customMusicDataUrl: '',
+  customVideoName: '',
+  customVideoDataUrl: ''
 };
-
-let currentGalleryIndex = 0;
-let currentLetterIndex = 0;
-let typedTimer = null;
-let galleryTimer = null;
+let currentGalleryIndex = 0, currentLetterIndex = 0;
+let typedTimer = null, galleryTimer = null;
 const audio = new Audio();
 audio.loop = true;
-audio.preload = 'metadata';
+audio.preload = 'auto';
 
 function safeSave(){
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch(_){}
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(_){}
 }
 function safeLoad(){
   try {
@@ -814,10 +1090,10 @@ function safeLoad(){
       if (p.config) state.config = Object.assign(structuredClone(CONFIG), p.config);
       if (Array.isArray(p.opened)) state.opened = p.opened;
       if (Array.isArray(p.customGallery)) state.customGallery = p.customGallery;
-      state.customMusicDataUrl = p.customMusicDataUrl || '';
       state.customMusicName = p.customMusicName || '';
-      state.customVideoDataUrl = p.customVideoDataUrl || '';
+      state.customMusicDataUrl = p.customMusicDataUrl || '';
       state.customVideoName = p.customVideoName || '';
+      state.customVideoDataUrl = p.customVideoDataUrl || '';
     }
   } catch(_){}
 }
@@ -825,12 +1101,9 @@ function safeLoad(){
 /* =========================================================
    CANVAS FX
    ========================================================= */
-const canvas = $('fxCanvas');
-const ctx = canvas.getContext('2d');
-let dpr = Math.min(window.devicePixelRatio || 1, 2);
-let W = 0, H = 0;
+const canvas = $('fxCanvas'), ctx = canvas.getContext('2d');
+let dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0;
 let hearts = [], confetti = [];
-
 function resizeCanvas(){
   W = canvas.width = Math.floor(window.innerWidth * dpr);
   H = canvas.height = Math.floor(window.innerHeight * dpr);
@@ -858,8 +1131,7 @@ function burstConfetti(count = 100){
     const a = Math.random() * Math.PI * 2;
     const sp = (2.5 + Math.random() * 9) * dpr;
     confetti.push({
-      x: cx, y: cy,
-      vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 2.4 * dpr,
+      x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 2.4 * dpr,
       size: (4 + Math.random() * 5) * dpr,
       color: colors[Math.floor(Math.random() * colors.length)],
       alpha: 1, rot: Math.random() * 6, vrot: (Math.random() - 0.5) * 0.2
@@ -872,23 +1144,16 @@ function renderFx(){
     const p = hearts[i];
     p.x += p.vx; p.y += p.vy;
     if (p.y < -40) { hearts.splice(i, 1); continue; }
-    ctx.save();
-    ctx.globalAlpha = p.alpha;
-    ctx.fillStyle = '#ff4d7d';
-    ctx.font = `${p.size}px serif`;
-    ctx.fillText(p.char, p.x, p.y);
-    ctx.restore();
+    ctx.save(); ctx.globalAlpha = p.alpha; ctx.fillStyle = '#ff4d7d';
+    ctx.font = `${p.size}px serif`; ctx.fillText(p.char, p.x, p.y); ctx.restore();
   }
   for (let i = confetti.length - 1; i >= 0; i--){
     const c = confetti[i];
     c.x += c.vx; c.y += c.vy; c.vy += 0.12 * dpr; c.rot += c.vrot; c.alpha -= 0.012;
     if (c.alpha <= 0 || c.y > H + 40) { confetti.splice(i, 1); continue; }
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, c.alpha);
-    ctx.translate(c.x, c.y); ctx.rotate(c.rot);
-    ctx.fillStyle = c.color;
-    ctx.fillRect(-c.size/2, -c.size/2, c.size, c.size * 1.3);
-    ctx.restore();
+    ctx.save(); ctx.globalAlpha = Math.max(0, c.alpha);
+    ctx.translate(c.x, c.y); ctx.rotate(c.rot); ctx.fillStyle = c.color;
+    ctx.fillRect(-c.size/2, -c.size/2, c.size, c.size * 1.3); ctx.restore();
   }
   requestAnimationFrame(renderFx);
 }
@@ -905,10 +1170,8 @@ function playChime(){
     if (audioCtx.state === 'suspended') audioCtx.resume();
     const now = audioCtx.currentTime;
     [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now + idx * 0.1);
       gain.gain.setValueAtTime(0.001, now + idx * 0.1);
       gain.gain.exponentialRampToValueAtTime(0.07, now + idx * 0.1 + 0.04);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.1 + 0.8);
@@ -930,18 +1193,15 @@ $('ambienceBtn').addEventListener('click', () => {
 function applyLockConfig(){
   $('lockTitle').textContent = state.config.recipientName || 'My Love';
   $('lockSub').textContent = state.config.lockSub || 'Locked by fate — tap to unlock';
-  const hasPin = Boolean((state.config.pin || '').trim());
-  $('pinWrap').classList.toggle('visible', hasPin);
+  $('pinWrap').classList.toggle('visible', Boolean((state.config.pin || '').trim()));
 }
 function attemptUnlock(){
   const pin = (state.config.pin || '').trim();
-  if (pin){
-    if ($('pinInput').value.trim() !== pin){
-      const pad = $('lockPadlock');
-      pad.classList.remove('shake'); void pad.offsetWidth; pad.classList.add('shake');
-      $('pinInput').value = '';
-      return;
-    }
+  if (pin && $('pinInput').value.trim() !== pin){
+    const pad = $('lockPadlock');
+    pad.classList.remove('shake'); void pad.offsetWidth; pad.classList.add('shake');
+    $('pinInput').value = '';
+    return;
   }
   $('lockPadlock').classList.add('unlocking');
   playChime();
@@ -949,8 +1209,7 @@ function attemptUnlock(){
     $('lockScreen').classList.add('unlocked');
     document.body.classList.remove('locked');
     burstConfetti(40);
-    if (audio.src && audio.paused) audio.play().catch(()=>{});
-    updateMusicUI();
+    tryStartMusic(); // user gesture unlock -> try playing song.mp3
   }, 540);
 }
 $('lockPadlock').addEventListener('click', attemptUnlock);
@@ -1038,60 +1297,59 @@ $('sealContinueBtn').addEventListener('click', () => {
 });
 
 /* =========================================================
-   VIDEO SECTION (AUTO video/1.mp4 + UPLOAD + CONTROLS)
+   VIDEO SECTION
    ========================================================= */
-let videoEl = null;
-let videoAmbientEl = null;
-let videoControlsBound = false;
+let videoEl = null, videoAmbientEl = null;
 
 function probeVideo(url){
   return new Promise(resolve => {
     const v = document.createElement('video');
     v.preload = 'metadata';
-    v.onloadedmetadata = () => resolve(url);
-    v.onerror = () => resolve(null);
+    let done = false;
+    const finish = ok => { if (!done){ done = true; resolve(ok ? url : null); } };
+    v.onloadedmetadata = () => finish(true);
+    v.onerror = () => finish(false);
+    setTimeout(() => finish(false), 1600);
     v.src = url;
   });
 }
 async function findFolderVideo(){
   for (const c of state.config.videoCandidates){
     const ok = await probeVideo(c);
-    if (ok) return c;
+    if (ok) return ok;
   }
   return null;
 }
-
 async function initVideo(){
   let src = '';
-  if (state.customVideoDataUrl){
-    src = state.customVideoDataUrl;
-  } else {
-    src = await findFolderVideo();
+  if (state.customVideoDataUrl) src = state.customVideoDataUrl;
+  else {
+    const storedBlob = await idbGet('video_blob');
+    if (storedBlob){
+      if (!state._videoBlobUrl) state._videoBlobUrl = URL.createObjectURL(storedBlob);
+      src = state._videoBlobUrl;
+    } else {
+      src = await findFolderVideo();
+    }
   }
-  const frame = $('videoFrame');
-  const empty = $('videoEmpty');
-
+  const frame = $('videoFrame'), empty = $('videoEmpty');
   if (!src){
     if (videoEl){ videoEl.pause(); videoEl.remove(); videoEl = null; }
     if (videoAmbientEl){ videoAmbientEl.remove(); videoAmbientEl = null; }
     if (empty) empty.style.display = 'flex';
     return;
   }
-
   if (empty) empty.style.display = 'none';
+
   if (!videoEl){
     videoAmbientEl = document.createElement('video');
     videoAmbientEl.className = 'video-ambient-bg';
-    videoAmbientEl.muted = true;
-    videoAmbientEl.playsInline = true;
-    videoAmbientEl.loop = true;
+    videoAmbientEl.muted = true; videoAmbientEl.playsInline = true; videoAmbientEl.loop = true;
     frame.appendChild(videoAmbientEl);
 
     videoEl = document.createElement('video');
     videoEl.className = 'video-el';
-    videoEl.playsInline = true;
-    videoEl.controls = false;
-    videoEl.preload = 'metadata';
+    videoEl.playsInline = true; videoEl.controls = false; videoEl.preload = 'metadata';
     frame.appendChild(videoEl);
 
     const bar = document.createElement('div');
@@ -1111,15 +1369,11 @@ async function initVideo(){
         audio.pause(); updateMusicUI();
         videoEl.play().catch(()=>{});
         videoAmbientEl.play().catch(()=>{});
-      } else {
-        videoEl.pause();
-      }
+      } else videoEl.pause();
     });
-    videoEl.addEventListener('play', () => { $('vPlayBtn').textContent = '❚❚'; });
-    videoEl.addEventListener('pause', () => { $('vPlayBtn').textContent = '▶'; });
-    videoEl.addEventListener('loadedmetadata', () => {
-      $('vDur').textContent = fmtTime(videoEl.duration);
-    });
+    videoEl.addEventListener('play', () => $('vPlayBtn').textContent = '❚❚');
+    videoEl.addEventListener('pause', () => $('vPlayBtn').textContent = '▶');
+    videoEl.addEventListener('loadedmetadata', () => $('vDur').textContent = fmtTime(videoEl.duration));
     videoEl.addEventListener('timeupdate', () => {
       if (!videoEl.duration || !isFinite(videoEl.duration)) return;
       $('vSeek').value = (videoEl.currentTime / videoEl.duration) * 100;
@@ -1142,68 +1396,55 @@ async function initVideo(){
       else videoEl.pause();
     });
   }
-
   videoEl.src = src;
   videoAmbientEl.src = src;
   videoEl.load();
   $('videoCaption').textContent = state.config.videoCaption || '';
 }
 
-// Video pickers
+function handleVideoFile(f){
+  if (!f) return;
+  if (f.size > 45 * 1024 * 1024){
+    alert('ቪዲዮው በጣም ትልቅ ነው (ከ45MB በላይ)። እባክዎ ትንሽ ያድርጉት ወይም video/1.mp4 ብለው ያስቀምጡ።');
+    return;
+  }
+  idbSet('video_blob', f).then(() => {
+    if (state._videoBlobUrl) URL.revokeObjectURL(state._videoBlobUrl);
+    state._videoBlobUrl = URL.createObjectURL(f);
+    state.customVideoName = f.name;
+    state.customVideoDataUrl = '';
+    initVideo();
+  });
+}
 $('videoPickBtn').addEventListener('click', () => $('videoUploadInput').click());
-$('studioVideoInput').addEventListener('change', async e => {
-  const f = e.target.files[0];
-  e.target.value = '';
-  if (!f) return;
-  if (f.size > 28 * 1024 * 1024){
-    alert('ቪዲዮው ከ28MB በላይ ነው። እባክዎ ትንሽ ያድርጉት ወይም video/1.mp4 ብለው ያስቀምጡ።');
-    return;
-  }
-  state.customVideoDataUrl = await readFileAsDataURL(f);
-  state.customVideoName = f.name;
-  safeSave();
-  await initVideo();
+$('studioVideoInput').addEventListener('change', e => {
+  const f = e.target.files[0]; e.target.value = '';
+  handleVideoFile(f);
 });
-$('videoUploadInput').addEventListener('change', async e => {
-  const f = e.target.files[0];
-  e.target.value = '';
-  if (!f) return;
-  if (f.size > 28 * 1024 * 1024){
-    alert('ቪዲዮው ከ28MB በላይ ነው። video/1.mp4 ብለው ያስቀምጡ።');
-    return;
-  }
-  state.customVideoDataUrl = await readFileAsDataURL(f);
-  state.customVideoName = f.name;
-  safeSave();
-  await initVideo();
+$('videoUploadInput').addEventListener('change', e => {
+  const f = e.target.files[0]; e.target.value = '';
+  handleVideoFile(f);
 });
 
 /* =========================================================
-   10-PHOTO GALLERY (FIXED: FULL CENTERED PHOTO)
+   10-PHOTO GALLERY
    ========================================================= */
 function getGalleryList(){
   return state.customGallery.length ? state.customGallery : state.config.galleryPhotos;
 }
 function renderGallery(){
   const list = getGalleryList();
-  const host = $('gallerySlidesHost');
-  const thumbs = $('galleryThumbs');
-  host.innerHTML = '';
-  thumbs.innerHTML = '';
+  const host = $('gallerySlidesHost'), thumbs = $('galleryThumbs');
+  host.innerHTML = ''; thumbs.innerHTML = '';
   $('galleryCountLabel').textContent = `${list.length} Photos`;
-
   list.forEach((src, idx) => {
     const slide = document.createElement('div');
     slide.className = 'gallery-slide' + (idx === currentGalleryIndex ? ' active' : '');
     const bg = document.createElement('img');
-    bg.className = 'gallery-slide-bg';
-    bg.src = src; attachFallback(bg, `Moment ${idx+1}`);
+    bg.className = 'gallery-slide-bg'; bg.src = src; attachFallback(bg, `Moment ${idx+1}`);
     const main = document.createElement('img');
-    main.className = 'gallery-slide-img';
-    main.src = src; attachFallback(main, `Moment ${idx+1}`);
-    slide.appendChild(bg);
-    slide.appendChild(main);
-    host.appendChild(slide);
+    main.className = 'gallery-slide-img'; main.src = src; attachFallback(main, `Moment ${idx+1}`);
+    slide.appendChild(bg); slide.appendChild(main); host.appendChild(slide);
 
     const th = document.createElement('div');
     th.className = 'g-thumb' + (idx === currentGalleryIndex ? ' active' : '');
@@ -1291,54 +1532,148 @@ $('startOverBtn').addEventListener('click', () => {
 });
 
 /* =========================================================
-   MUSIC PLAYER
+   ROBUST MUSIC PLAYER (song.mp3 AUTO-DETECT + UPLOAD + INDEXEDDB)
    ========================================================= */
-function probeAudio(url){
-  return new Promise(resolve => {
-    const a = new Audio();
-    a.preload = 'metadata';
-    a.onloadedmetadata = () => resolve(url);
-    a.onerror = () => resolve(null);
-    a.src = url;
+let musicCandidates = [];
+let currentCandidateIdx = 0;
+let musicReady = false;
+
+function buildMusicCandidates(){
+  const list = [];
+  const customPath = (state.config.musicPath || '').trim();
+  if (customPath) list.push(customPath);
+  (state.config.musicCandidates || []).forEach(c => {
+    if (!list.includes(c)) list.push(c);
   });
+  musicCandidates = list;
 }
+
 async function initMusic(){
-  let src = '';
-  let name = 'Our Song';
-  if (state.customMusicDataUrl){
-    src = state.customMusicDataUrl;
-    name = state.customMusicName || 'Our Custom Song';
-  } else {
-    for (const c of state.config.musicCandidates){
-      const ok = await probeAudio(c);
-      if (ok){ src = c; name = c.split('/').pop(); break; }
-    }
+  buildMusicCandidates();
+  let name = state.config.musicPath || 'song.mp3';
+  let blobUrl = '';
+
+  // 1) Check IndexedDB uploaded blob first
+  const storedBlob = await idbGet('music_blob');
+  if (storedBlob){
+    if (!state._musicBlobUrl) state._musicBlobUrl = URL.createObjectURL(storedBlob);
+    blobUrl = state._musicBlobUrl;
+    name = state.customMusicName || 'Uploaded Song';
+  } else if (state.customMusicDataUrl){
+    blobUrl = state.customMusicDataUrl;
+    name = state.customMusicName || 'Custom Song';
   }
-  if (src){
-    audio.src = src;
+
+  if (blobUrl){
+    audio.src = blobUrl;
     audio.loop = true;
-    const savedVol = parseFloat(localStorage.getItem('vip_vol') || '0.75');
-    audio.volume = isNaN(savedVol) ? 0.75 : savedVol;
+    const savedVol = parseFloat(localStorage.getItem('vip_vol') || '0.8');
+    audio.volume = isNaN(savedVol) ? 0.8 : savedVol;
     $('musicVol').value = audio.volume;
     $('musicTrackName').textContent = '♪ ' + name;
-    $('studioMusicStatus').textContent = 'Active music: ' + name;
+    $('studioMusicStatus').textContent = '✅ Active uploaded music: ' + name;
+    musicReady = true;
+    updateMusicUI();
+    return;
+  }
+
+  // 2) Try folder candidates (song.mp3, music/song.mp3, etc.)
+  $('musicTrackName').textContent = '♪ Checking song.mp3…';
+  $('studioMusicStatus').textContent = 'Checking folder for song.mp3…';
+
+  let foundUrl = null;
+  for (const c of musicCandidates){
+    const ok = await probeAudioQuick(c);
+    if (ok){ foundUrl = c; break; }
+  }
+
+  if (foundUrl){
+    audio.src = foundUrl;
+    audio.loop = true;
+    const savedVol = parseFloat(localStorage.getItem('vip_vol') || '0.8');
+    audio.volume = isNaN(savedVol) ? 0.8 : savedVol;
+    $('musicVol').value = audio.volume;
+    $('musicTrackName').textContent = '♪ ' + foundUrl.split('/').pop();
+    $('studioMusicStatus').textContent = '✅ Found music file: ' + foundUrl;
+    musicReady = true;
   } else {
-    $('musicTrackName').textContent = '♪ No music found (add music/song.mp3 or upload)';
+    // Still set first candidate so user tap can retry
+    audio.src = musicCandidates[0] || 'song.mp3';
+    audio.loop = true;
+    $('musicTrackName').textContent = '♪ song.mp3 (Tap ▶ or upload)';
+    $('studioMusicStatus').textContent = '⚠️ song.mp3 በፎልደር አልተገኘም። ከታች ከስልክዎ ይምረጡ ወይም ፋይሉን ከ index.html አጠቃላይ ቦታ ላይ ያስቀምጡ።';
+    musicReady = false;
   }
   updateMusicUI();
 }
+
+function probeAudioQuick(url){
+  return new Promise(resolve => {
+    const a = new Audio();
+    a.preload = 'metadata';
+    let done = false;
+    const finish = ok => { if (!done){ done = true; resolve(ok ? url : null); } };
+    a.onloadedmetadata = () => finish(true);
+    a.oncanplay = () => finish(true);
+    a.onerror = () => finish(false);
+    setTimeout(() => finish(false), 1500);
+    a.src = url;
+  });
+}
+
+function tryStartMusic(){
+  if (!audio.src) return;
+  audio.play().then(() => {
+    musicReady = true;
+    updateMusicUI();
+  }).catch(() => {
+    // If failed, try cycling candidates on user gesture
+    tryNextMusicCandidate();
+  });
+}
+
+async function tryNextMusicCandidate(){
+  buildMusicCandidates();
+  for (let i = 0; i < musicCandidates.length; i++){
+    const candidate = musicCandidates[i];
+    if (candidate === audio.src) continue;
+    const ok = await probeAudioQuick(candidate);
+    if (ok){
+      audio.src = candidate;
+      audio.load();
+      $('musicTrackName').textContent = '♪ ' + candidate.split('/').pop();
+      try {
+        await audio.play();
+        musicReady = true;
+        updateMusicUI();
+        return true;
+      } catch(_){}
+    }
+  }
+  return false;
+}
+
 function updateMusicUI(){
-  const pill = $('musicPill');
-  const btn = $('musicPlayBtn');
-  if (!audio.src){ btn.textContent = '▶'; pill.classList.remove('playing'); return; }
+  const pill = $('musicPill'), btn = $('musicPlayBtn');
   if (audio.paused){ btn.textContent = '▶'; pill.classList.remove('playing'); }
   else { btn.textContent = '❚❚'; pill.classList.add('playing'); }
 }
-$('musicPlayBtn').addEventListener('click', e => {
+
+$('musicPlayBtn').addEventListener('click', async e => {
   e.stopPropagation();
-  if (!audio.src) return;
-  if (audio.paused){ audio.play().catch(()=>{}); }
-  else audio.pause();
+  if (audio.paused){
+    try {
+      await audio.play();
+    } catch(_){
+      const ok = await tryNextMusicCandidate();
+      if (!ok){
+        $('musicPanel').classList.add('open');
+        $('musicTrackName').textContent = '♪ Upload song.mp3 in VIP Studio → Music';
+      }
+    }
+  } else {
+    audio.pause();
+  }
   updateMusicUI();
 });
 $('musicPill').addEventListener('click', e => {
@@ -1347,6 +1682,10 @@ $('musicPill').addEventListener('click', e => {
 });
 audio.addEventListener('play', updateMusicUI);
 audio.addEventListener('pause', updateMusicUI);
+audio.addEventListener('error', () => {
+  if (!audio.paused) return;
+  $('musicTrackName').textContent = '♪ song.mp3 not found — upload or check filename';
+});
 audio.addEventListener('loadedmetadata', () => { $('musicDurTime').textContent = fmtTime(audio.duration); });
 audio.addEventListener('timeupdate', () => {
   if (!audio.duration || !isFinite(audio.duration)) return;
@@ -1370,15 +1709,16 @@ $('musicMuteBtn').addEventListener('click', () => {
 $('musicLoopBtn').addEventListener('click', () => { audio.loop = !audio.loop; });
 
 /* =========================================================
-   VIP STUDIO
+   VIP STUDIO + REAL QR + EXPORT
    ========================================================= */
 function openStudio(){
   populateStudio();
   renderStudioLettersEditor();
   renderStudioPhotoGrid();
-  const base = location.href.startsWith('file:') ? 'https://my-vip-love.app/' : location.href.split('#')[0];
-  $('shareUrlInput').value = base;
-  renderQRSVG(base);
+  const base = (!location.href.startsWith('file:')) ? location.href.split('#')[0] : '';
+  if (base) $('shareUrlInput').value = base;
+  else if (!$('shareUrlInput').value) $('shareUrlInput').value = 'https://your-site.netlify.app/';
+  drawRealQR($('qrCanvas'), $('shareUrlInput').value || 'https://your-site.netlify.app/');
   $('studioModal').classList.add('open');
 }
 $('openStudioBtn').addEventListener('click', openStudio);
@@ -1404,6 +1744,7 @@ function populateStudio(){
   $('cfgFinaleTitle').value = state.config.finaleTitle || '';
   $('cfgFinaleText').value = state.config.finaleText || '';
   $('cfgVideoCaption').value = state.config.videoCaption || '';
+  $('cfgMusicPath').value = state.config.musicPath || 'song.mp3';
 }
 
 function renderStudioLettersEditor(){
@@ -1414,7 +1755,7 @@ function renderStudioLettersEditor(){
     box.style.cssText = 'padding:11px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--hairline);margin-bottom:11px;';
     box.innerHTML = `
       <div class="field"><span>Letter 0${idx+1} Title</span><input type="text" data-lidx="${idx}" data-lfield="title" value="${letter.title}"></div>
-      <div class="field"><span>Photo Path (e.g. image/${idx+1}.jpg)</span><input type="text" data-lidx="${idx}" data-lfield="photo" value="${letter.photo}"></div>
+      <div class="field"><span>Photo Path (image/${idx+1}.jpg)</span><input type="text" data-lidx="${idx}" data-lfield="photo" value="${letter.photo}"></div>
       <label class="upload-box" style="padding:8px;font-size:.78rem;">
         <input type="file" accept="image/*" data-lupload="${idx}" hidden>
         <span>＋ Choose photo from phone for Letter 0${idx+1}</span>
@@ -1453,14 +1794,20 @@ function renderStudioPhotoGrid(){
     const item = document.createElement('div');
     item.className = 'studio-thumb';
     const img = document.createElement('img');
-    img.src = src;
-    attachFallback(img, `Moment ${idx+1}`);
+    img.src = src; attachFallback(img, `Moment ${idx+1}`);
     item.appendChild(img);
     grid.appendChild(item);
   });
 }
 
-// Bind General inputs
+function readFileAsDataURL(file){
+  return new Promise(resolve => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.readAsDataURL(file);
+  });
+}
+
 [
   ['cfgRecipientName', v => { state.config.recipientName = v; $('hubTitle').textContent = `For ${v} ❤️`; applyLockConfig(); }],
   ['cfgSenderName', v => { state.config.senderSignoff = v; $('finaleSignoff').textContent = v; }],
@@ -1478,8 +1825,7 @@ function renderStudioPhotoGrid(){
 
 // Gallery upload
 $('galleryUploadInput').addEventListener('change', async e => {
-  const files = [...e.target.files];
-  e.target.value = '';
+  const files = [...e.target.files]; e.target.value = '';
   if (!files.length) return;
   const urls = [];
   for (const f of files){
@@ -1500,24 +1846,33 @@ $('resetGalleryBtn').addEventListener('click', () => {
   renderStudioPhotoGrid();
 });
 
-// Music upload
-$('musicUploadInput').addEventListener('change', async e => {
-  const f = e.target.files[0];
-  e.target.value = '';
+// Music upload (IndexedDB Blob -> unlimited size)
+$('musicUploadInput').addEventListener('change', e => {
+  const f = e.target.files[0]; e.target.value = '';
   if (!f) return;
-  state.customMusicDataUrl = await readFileAsDataURL(f);
-  state.customMusicName = f.name;
-  safeSave();
-  initMusic();
+  idbSet('music_blob', f).then(() => {
+    if (state._musicBlobUrl) URL.revokeObjectURL(state._musicBlobUrl);
+    state._musicBlobUrl = URL.createObjectURL(f);
+    state.customMusicName = f.name;
+    state.customMusicDataUrl = '';
+    safeSave();
+    initMusic();
+  });
 });
 
-// Share URL / QR / Export
-$('generateHashUrlBtn').addEventListener('click', () => {
-  const hash = encodeBase64Url(JSON.stringify({ c: state.config, o: state.opened }));
-  const base = location.href.startsWith('file:') ? 'https://my-vip-love.app/' : location.href.split('#')[0];
-  const full = `${base}#d=${hash}`;
-  $('shareUrlInput').value = full;
-  renderQRSVG(full);
+$('saveMusicPathBtn').addEventListener('click', async () => {
+  const p = $('cfgMusicPath').value.trim() || 'song.mp3';
+  state.config.musicPath = p;
+  safeSave();
+  await initMusic();
+});
+
+// Real QR Code generation
+$('generateRealQrBtn').addEventListener('click', () => {
+  let url = $('shareUrlInput').value.trim();
+  if (!url){ url = 'https://your-site.netlify.app/'; $('shareUrlInput').value = url; }
+  drawRealQR($('qrCanvas'), url);
+  $('qrStatusText').textContent = '✅ Real QR generated for: ' + url;
 });
 $('copyShareUrlBtn').addEventListener('click', async () => {
   try {
@@ -1538,60 +1893,26 @@ $('exportStandaloneBtn').addEventListener('click', () => {
   a.href = url; a.download = 'index.html';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 3000);
-  $('exportStatusText').textContent = 'Downloaded index.html!';
+  $('exportStatusText').textContent = '✅ Downloaded index.html! Upload it to Netlify/GitHub Pages for QR sharing.';
 });
 $('resetAllStudioBtn').addEventListener('click', () => {
   localStorage.removeItem(STORAGE_KEY);
-  state = structuredClone({
-    config: CONFIG, opened: [false,false,false,false],
-    customGallery: [], customMusicDataUrl: '', customMusicName: '',
-    customVideoDataUrl: '', customVideoName: ''
-  });
+  idbDel('music_blob');
+  idbDel('video_blob');
+  state = {
+    config: structuredClone(CONFIG),
+    opened: [false,false,false,false],
+    customGallery: [],
+    customMusicName: '', customMusicDataUrl: '',
+    customVideoName: '', customVideoDataUrl: ''
+  };
   applyAll();
-  populateStudio();
-  renderStudioLettersEditor();
-  renderStudioPhotoGrid();
+  initMusic();
+  initVideo();
 });
 
 /* =========================================================
-   OFFLINE QR CODE GENERATOR (SVG)
-   ========================================================= */
-function renderQRSVG(text){
-  const svg = $('qrSvg');
-  const size = 25;
-  let seed = 0;
-  for (let i = 0; i < text.length; i++) seed = (seed * 31 + text.charCodeAt(i)) >>> 0;
-  function rand(){ seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
-  const cell = 250 / (size + 4);
-  const pad = 2 * cell;
-  let out = `<rect width="250" height="250" fill="#fff"/>`;
-  function finder(r0, c0){
-    for (let r = 0; r < 7; r++){
-      for (let c = 0; c < 7; c++){
-        const border = r === 0 || r === 6 || c === 0 || c === 6;
-        const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-        if (border || center){
-          out += `<rect x="${((c0+c)*cell+pad).toFixed(1)}" y="${((r0+r)*cell+pad).toFixed(1)}" width="${cell.toFixed(1)}" height="${cell.toFixed(1)}" fill="#0b070d"/>`;
-        }
-      }
-    }
-  }
-  finder(0,0); finder(0,size-7); finder(size-7,0);
-  for (let r = 0; r < size; r++){
-    for (let c = 0; c < size; c++){
-      if ((r < 8 && c < 8) || (r < 8 && c >= size-8) || (r >= size-8 && c < 8)) continue;
-      if ((r === 6 || c === 6) && (r+c)%2===0){
-        out += `<rect x="${(c*cell+pad).toFixed(1)}" y="${(r*cell+pad).toFixed(1)}" width="${cell.toFixed(1)}" height="${cell.toFixed(1)}" fill="#0b070d"/>`;
-      } else if (rand() > 0.52){
-        out += `<rect x="${(c*cell+pad).toFixed(1)}" y="${(r*cell+pad).toFixed(1)}" width="${cell.toFixed(1)}" height="${cell.toFixed(1)}" fill="#0b070d"/>`;
-      }
-    }
-  }
-  svg.innerHTML = out;
-}
-
-/* =========================================================
-   APPLY STATE & INIT
+   APPLY & INIT
    ========================================================= */
 function applyAll(){
   document.body.dataset.theme = state.config.theme || 'rose';
@@ -1609,17 +1930,12 @@ function applyAll(){
 }
 
 async function init(){
+  await openIDB();
   safeLoad();
-  if (location.hash && location.hash.startsWith('#d=')){
-    try {
-      const dec = JSON.parse(decodeBase64Url(location.hash.slice(3)));
-      if (dec.c) state.config = Object.assign(structuredClone(CONFIG), dec.c);
-      if (dec.o) state.opened = dec.o;
-    } catch(_){}
-  }
   applyAll();
   await initMusic();
   await initVideo();
+  drawRealQR($('qrCanvas'), 'https://your-site.netlify.app/');
 }
 init();
 </script>
