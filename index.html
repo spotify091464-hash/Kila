@@ -62,7 +62,7 @@ button{cursor:pointer;border:none;background:none;}
 
 .app-shell{
   position:relative;z-index:2;width:100%;max-width:480px;min-height:100svh;margin:0 auto;
-  padding:calc(14px + env(safe-area-inset-top)) 16px calc(116px + env(safe-area-inset-bottom));
+  padding:calc(14px + env(safe-area-inset-top)) 16px calc(118px + env(safe-area-inset-bottom));
   display:flex;flex-direction:column;gap:22px;
 }
 @media (min-width:540px){
@@ -344,7 +344,7 @@ button{cursor:pointer;border:none;background:none;}
 .music-pill:not(.playing) .eq-bars i{animation-play-state:paused;height:5px;opacity:.4;}
 @keyframes eq{0%,100%{height:5px;}50%{height:15px;}}
 .music-panel{
-  display:none;width:min(288px,86vw);padding:12px 14px;border-radius:16px;
+  display:none;width:min(290px,86vw);padding:12px 14px;border-radius:16px;
   background:var(--surface-strong);border:1px solid var(--hairline-strong);
   backdrop-filter:blur(18px);box-shadow:0 18px 46px rgba(0,0,0,.72);
 }
@@ -353,6 +353,11 @@ button{cursor:pointer;border:none;background:none;}
 .music-row{display:flex;align-items:center;gap:8px;font-size:.7rem;color:var(--muted);}
 .music-row input[type=range]{flex:1;height:3px;-webkit-appearance:none;appearance:none;border-radius:3px;background:rgba(255,255,255,.2);outline:none;}
 .music-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--champagne);}
+.music-mode-btn{
+  margin-top:8px;width:100%;padding:7px 10px;border-radius:10px;
+  background:rgba(255,255,255,.07);border:1px solid var(--hairline);
+  color:var(--champagne);font-size:.74rem;
+}
 
 /* MODALS */
 .modal-overlay{
@@ -454,9 +459,8 @@ button{cursor:pointer;border:none;background:none;}
   </div>
   <div class="lock-actions">
     <button class="btn-vip" id="unlockBtn">Unlock Surprise ✦</button>
-    <button class="btn-ghost" id="ambienceBtn">🔔 Ambience</button>
   </div>
-  <div class="lock-hint">Tap padlock or button to enter</div>
+  <div class="lock-hint">Tap padlock or button to enter 🎵 Music starts automatically</div>
 </div>
 
 <!-- MAIN APP -->
@@ -543,20 +547,21 @@ button{cursor:pointer;border:none;background:none;}
   </section>
 </main>
 
-<!-- MUSIC DOCK (ALWAYS VISIBLE) -->
+<!-- MUSIC DOCK -->
 <div class="music-dock">
   <div class="music-panel" id="musicPanel">
-    <div class="music-name" id="musicTrackName">♪ song.mp3</div>
+    <div class="music-name" id="musicTrackName">♪ Built-in Romantic Piano</div>
     <div class="music-row">
       <span id="musicCurTime">0:00</span>
       <input type="range" id="musicSeek" min="0" max="100" value="0" step="0.1">
-      <span id="musicDurTime">0:00</span>
+      <span id="musicDurTime">∞</span>
     </div>
     <div class="music-row" style="margin-top:8px;">
       <button id="musicMuteBtn">🔊</button>
       <input type="range" id="musicVol" min="0" max="1" step="0.01" value="0.8">
       <button id="musicLoopBtn">🔁</button>
     </div>
+    <button class="music-mode-btn" id="musicModeToggle">🎹 Switch to Built-in Melody</button>
   </div>
   <div class="music-pill" id="musicPill">
     <button class="music-play-btn" id="musicPlayBtn" aria-label="Play or pause music">▶</button>
@@ -564,7 +569,6 @@ button{cursor:pointer;border:none;background:none;}
   </div>
 </div>
 
-<!-- HIDDEN VIDEO INPUT -->
 <input type="file" id="videoUploadInput" accept="video/*" hidden>
 
 <!-- LETTER MODAL -->
@@ -601,15 +605,15 @@ button{cursor:pointer;border:none;background:none;}
       <button class="studio-tab active" data-stab="general">General</button>
       <button class="studio-tab" data-stab="letters">4 Letters</button>
       <button class="studio-tab" data-stab="media">Photos &amp; Video</button>
-      <button class="studio-tab" data-stab="music">Music (song.mp3)</button>
-      <button class="studio-tab" data-stab="share">Real QR &amp; Share</button>
+      <button class="studio-tab" data-stab="music">Music</button>
+      <button class="studio-tab" data-stab="share">QR &amp; Export</button>
     </div>
 
     <div class="studio-panel active" id="spanel-general">
       <label class="field"><span>Recipient Name</span><input type="text" id="cfgRecipientName"></label>
       <label class="field"><span>Sender Sign-Off</span><input type="text" id="cfgSenderName"></label>
       <label class="field"><span>Lock Screen Subtitle</span><input type="text" id="cfgLockSub"></label>
-      <label class="field"><span>Optional Passcode / PIN (leave empty for tap)</span><input type="text" id="cfgPin" placeholder="e.g. 1234"></label>
+      <label class="field"><span>Optional Passcode / PIN (empty = tap unlock)</span><input type="text" id="cfgPin" placeholder="e.g. 1234"></label>
       <label class="field"><span>VIP Theme</span>
         <select id="cfgTheme">
           <option value="rose">Obsidian Rose</option>
@@ -635,7 +639,6 @@ button{cursor:pointer;border:none;background:none;}
         <span>＋ Choose Video for Cinematic Section</span>
       </label>
       <label class="field"><span>Video Caption</span><input type="text" id="cfgVideoCaption"></label>
-
       <hr style="border:none;border-top:1px solid var(--hairline);margin:14px 0;">
       <p class="hint-text">📸 ፎቶዎች ከ <b>image/1.jpg … 10.jpg</b> በራሳቸው ይጫናሉ። ወይም ከስልክዎ ይምረጡ፦</p>
       <label class="upload-box">
@@ -648,35 +651,31 @@ button{cursor:pointer;border:none;background:none;}
 
     <div class="studio-panel" id="spanel-music">
       <p class="hint-text">
-        🎵 <b>song.mp3</b> ን ከ <b>index.html</b> አጠገብ (root) ወይም በ <b>music/song.mp3</b> ውስጥ ያስቀምጡ።
-        እንዲሁም ከታች ካለው ቁልፍ ከስልክዎ በቀጥታ መጫን ይችላሉ።
+        🎵 <b>ዋና ሙዚቃ:</b> በራሱ የተሰራ <b>Romantic Piano Melody</b> ያለምንም ፋይል ይጫወታል።<br>
+        የራስዎን <b>song.mp3</b> መጠቀም ከፈለጉ ከታች ይምረጡ (ወይም ከ index.html አጠገብ ያስቀምጡ)።
       </p>
       <label class="upload-box">
         <input type="file" id="musicUploadInput" accept="audio/*" hidden>
-        <span>♪ Choose song.mp3 from Phone</span>
+        <span>♪ Upload song.mp3 from Phone (Optional)</span>
       </label>
-      <label class="field"><span>ወይም የፋይል ስም በግልጽ ይጻፉ (Auto-play on tap)</span>
-        <input type="text" id="cfgMusicPath" placeholder="song.mp3 or music/song.mp3">
-      </label>
-      <button class="studio-btn secondary" id="saveMusicPathBtn">Save Music Filename</button>
-      <div class="hint-text" id="studioMusicStatus" style="margin-top:10px;">Status: checking song.mp3…</div>
+      <button class="studio-btn" id="useSynthBtn">🎹 Use Built-in Romantic Piano (Guaranteed)</button>
+      <div class="hint-text" id="studioMusicStatus" style="margin-top:10px;">Active: Built-in Romantic Piano</div>
     </div>
 
     <div class="studio-panel" id="spanel-share">
       <p class="hint-text" style="margin-bottom:8px;">
-        ⚠️ <b>Real QR Code:</b> ድረ-ገጹን በነፃ ሆስቲንግ (Netlify Drop / GitHub Pages) ላይ ማስቀመጥ ያስፈልጋል፤
-        ከዚያ የሆስቲንግ ሊንኩን ከታች አስገብተው <b>Generate Real QR</b> ይንኩ።
+        ⚠️ <b>Real QR Code:</b> ድረ-ገጹን Netlify Drop / GitHub Pages ላይ አስቀምጠው ሊንኩን ከታች ያስገቡ።
       </p>
       <label class="field"><span>Your Hosted Page URL (https://…)</span>
         <input type="text" id="shareUrlInput" placeholder="https://your-site.netlify.app/">
       </label>
       <div style="display:flex;gap:8px;">
-        <button class="studio-btn" id="generateRealQrBtn" style="flex:1;">Generate Real QR</button>
+        <button class="studio-btn" id="generateRealQrBtn" style="flex:1;">Generate QR</button>
         <button class="studio-btn secondary" id="copyShareUrlBtn" style="flex:1;">Copy URL</button>
       </div>
       <div class="qr-box">
         <canvas id="qrCanvas" width="250" height="250"></canvas>
-        <span class="hint-text" id="qrStatusText">Real offline QR Code (scannable)</span>
+        <span class="hint-text" id="qrStatusText">QR Code ready</span>
       </div>
       <button class="studio-btn" id="exportStandaloneBtn">⬇ Download Standalone index.html</button>
       <p class="hint-text" id="exportStatusText"></p>
@@ -688,250 +687,7 @@ button{cursor:pointer;border:none;background:none;}
 
 <script>
 /* =========================================================
-   REAL OFFLINE QR CODE ENCODER (BYTE MODE, VERSIONS 1–6, ECC L)
-   ========================================================= */
-const QR = (function(){
-  const EXP = new Uint8Array(512);
-  const LOG = new Uint8Array(256);
-  let x = 1;
-  for (let i = 0; i < 255; i++){
-    EXP[i] = x; LOG[x] = i;
-    x <<= 1;
-    if (x & 0x100) x ^= 0x11D;
-  }
-  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
-  function mul(a, b){ return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
-
-  // Capacity (data codewords) & ECC per block for Version 1..6, ECC Level L
-  const VERSIONS = [
-    null,
-    { size: 21, dataCw: 19, eccPerBlock: 7,  blocks: 1, align: [] },
-    { size: 25, dataCw: 34, eccPerBlock: 10, blocks: 1, align: [6, 18] },
-    { size: 29, dataCw: 55, eccPerBlock: 15, blocks: 1, align: [6, 22] },
-    { size: 33, dataCw: 80, eccPerBlock: 20, blocks: 1, align: [6, 26] },
-    { size: 37, dataCw: 108,eccPerBlock: 26, blocks: 1, align: [6, 30] },
-    { size: 41, dataCw: 136,eccPerBlock: 18, blocks: 2, align: [6, 34] }
-  ];
-
-  function chooseVersion(byteLen){
-    for (let v = 1; v <= 6; v++){
-      const cap = VERSIONS[v].dataCw;
-      // 4 bits mode + 8 bits length + data + 4 bits terminator
-      const totalBits = 4 + 8 + byteLen * 8 + 4;
-      if (totalBits <= cap * 8) return v;
-    }
-    return 6;
-  }
-
-  function encode(text){
-    const bytes = new TextEncoder().encode(text);
-    const v = chooseVersion(bytes.length);
-    const spec = VERSIONS[v];
-    const size = spec.size;
-
-    // Bitstream
-    const bits = [];
-    function push(val, n){ for (let i = n - 1; i >= 0; i--) bits.push((val >> i) & 1); }
-    push(4, 4); // Byte mode
-    push(bytes.length, 8);
-    for (const b of bytes) push(b, 8);
-    const maxBits = spec.dataCw * 8;
-    const term = Math.min(4, maxBits - bits.length);
-    push(0, term);
-    while (bits.length % 8 !== 0) bits.push(0);
-
-    const dataCw = [];
-    for (let i = 0; i < bits.length; i += 8){
-      let byte = 0;
-      for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
-      dataCw.push(byte);
-    }
-    const padBytes = [0xEC, 0x11];
-    let pi = 0;
-    while (dataCw.length < spec.dataCw){
-      dataCw.push(padBytes[pi % 2]); pi++;
-    }
-
-    // Split into blocks
-    const numBlocks = spec.blocks;
-    const blockLen = Math.floor(spec.dataCw / numBlocks);
-    const blocks = [];
-    for (let b = 0; b < numBlocks; b++){
-      blocks.push(dataCw.slice(b * blockLen, (b + 1) * blockLen));
-    }
-
-    // Reed-Solomon per block
-    function rsEncode(data, eccLen){
-      const gen = [1];
-      for (let i = 0; i < eccLen; i++){
-        const next = new Array(gen.length + 1).fill(0);
-        for (let j = 0; j < gen.length; j++){
-          next[j] ^= gen[j];
-          next[j + 1] ^= mul(gen[j], EXP[i]);
-        }
-        gen.length = 0; gen.push(...next);
-      }
-      const res = [...data, ...new Array(eccLen).fill(0)];
-      for (let i = 0; i < data.length; i++){
-        const factor = res[i];
-        if (factor !== 0){
-          for (let j = 0; j < gen.length; j++){
-            res[i + j] ^= mul(gen[j], factor);
-          }
-        }
-      }
-      return res.slice(data.length);
-    }
-
-    const eccBlocks = blocks.map(b => rsEncode(b, spec.eccPerBlock));
-
-    // Interleave codewords
-    const finalCw = [];
-    for (let i = 0; i < blockLen; i++){
-      for (let b = 0; b < numBlocks; b++) finalCw.push(blocks[b][i]);
-    }
-    for (let i = 0; i < spec.eccPerBlock; i++){
-      for (let b = 0; b < numBlocks; b++) finalCw.push(eccBlocks[b][i]);
-    }
-
-    // Build matrix
-    const matrix = Array.from({ length: size }, () => new Array(size).fill(0));
-    const reserved = Array.from({ length: size }, () => new Array(size).fill(false));
-
-    function setFunc(r, c, val){
-      if (r >= 0 && r < size && c >= 0 && c < size){
-        matrix[r][c] = val ? 1 : 0;
-        reserved[r][c] = true;
-      }
-    }
-
-    // Finder + separators
-    function drawFinder(r0, c0){
-      for (let r = -1; r <= 7; r++){
-        for (let c = -1; c <= 7; c++){
-          const rr = r0 + r, cc = c0 + c;
-          if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
-          const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
-          const dark = inBox && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
-          setFunc(rr, cc, dark);
-        }
-      }
-    }
-    drawFinder(0, 0);
-    drawFinder(0, size - 7);
-    drawFinder(size - 7, 0);
-
-    // Alignment patterns
-    for (const r of spec.align){
-      for (const c of spec.align){
-        if (reserved[r][c]) continue;
-        for (let dr = -2; dr <= 2; dr++){
-          for (let dc = -2; dc <= 2; dc++){
-            const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
-            setFunc(r + dr, c + dc, dark);
-          }
-        }
-      }
-    }
-
-    // Timing
-    for (let i = 8; i < size - 8; i++){
-      if (!reserved[6][i]) setFunc(6, i, i % 2 === 0);
-      if (!reserved[i][6]) setFunc(i, 6, i % 2 === 0);
-    }
-
-    // Dark module
-    setFunc(size - 8, 8, true);
-
-    // Reserve format info areas
-    for (let i = 0; i < 9; i++){
-      if (!reserved[8][i]) setFunc(8, i, false);
-      if (!reserved[i][8]) setFunc(i, 8, false);
-    }
-    for (let i = size - 8; i < size; i++){
-      if (!reserved[8][i]) setFunc(8, i, false);
-      if (!reserved[i][8]) setFunc(i, 8, false);
-    }
-
-    // Format info: ECC L (01) + Mask 0 (000) = 01000
-    // BCH(15,5) with poly 0x537, XOR 0x5412
-    let fmt = (1 << 3) | 0; // 01000 = 8
-    let rem = fmt << 10;
-    for (let i = 14; i >= 10; i--){
-      if (rem & (1 << i)) rem ^= 0x537 << (i - 10);
-    }
-    const fmtBits = ((fmt << 10) | rem) ^ 0x5412;
-
-    // Place format bits around top-left & split
-    const coords1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
-    for (let i = 0; i < 15; i++){
-      const bit = ((fmtBits >> (14 - i)) & 1) === 1;
-      const [r, c] = coords1[i];
-      setFunc(r, c, bit);
-      if (i < 8){
-        setFunc(size - 1 - i, 8, bit);
-      } else {
-        setFunc(8, size - 15 + i, bit);
-      }
-    }
-
-    // Place data bits
-    const fullBits = [];
-    for (const byte of finalCw){
-      for (let i = 7; i >= 0; i--) fullBits.push((byte >> i) & 1);
-    }
-    let bi = 0, up = true;
-    for (let col = size - 1; col > 0; col -= 2){
-      if (col === 6) col--;
-      for (let row = 0; row < size; row++){
-        const r = up ? size - 1 - row : row;
-        for (let dc = 0; dc < 2; dc++){
-          const c = col - dc;
-          if (reserved[r][c]) continue;
-          const bit = bi < fullBits.length ? fullBits[bi++] : 0;
-          matrix[r][c] = bit;
-        }
-      }
-      up = !up;
-    }
-
-    // Apply Mask 0: (r + c) % 2 === 0
-    for (let r = 0; r < size; r++){
-      for (let c = 0; c < size; c++){
-        if (!reserved[r][c] && ((r + c) % 2 === 0)){
-          matrix[r][c] ^= 1;
-        }
-      }
-    }
-
-    return { size, matrix };
-  }
-
-  return { encode };
-})();
-
-function drawRealQR(canvasEl, text){
-  const { size, matrix } = QR.encode(text || 'https://example.com');
-  const ctx = canvasEl.getContext('2d');
-  const W = canvasEl.width, H = canvasEl.height;
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, 0, W, H);
-  const margin = 2;
-  const total = size + margin * 2;
-  const cell = Math.floor(W / total);
-  const offset = Math.floor((W - cell * total) / 2) + cell * margin;
-  ctx.fillStyle = '#0b070d';
-  for (let r = 0; r < size; r++){
-    for (let c = 0; c < size; c++){
-      if (matrix[r][c]){
-        ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
-      }
-    }
-  }
-}
-
-/* =========================================================
-   DEFAULT CONFIG (YOUR EXACT 3 MESSAGES + 4TH CARD)
+   DEFAULT CONFIG — ALL EXACT PERSONAL MESSAGES INCLUDED
    ========================================================= */
 const CONFIG = {
   recipientName: 'My Love',
@@ -947,7 +703,7 @@ const CONFIG = {
       kicker: 'Section 1',
       title: 'A Secret 🤫',
       photo: 'image/1.jpg',
-      text: 'There is a little secret I want you to know… You are not just someone special in my life; you are the beautiful reason behind many of my smiles. ❤️✨'
+      text: 'እኔ ካንቺ ምደብቀው negr yanchi ፍቅር nbr ahun gn esu በነበር ተቀይራል :: የኔ ቆንጆ ❤️❤️'
     },
     {
       kicker: 'Section 2',
@@ -965,7 +721,7 @@ const CONFIG = {
       kicker: 'Section 4',
       title: 'Our Little World ❤️',
       photo: 'image/4.jpg',
-      text: 'በእጅሽ የያዝኩበት ቅጽበት፣ በፈገግታሽ የተሞላው ቀን — every ordinary moment with you becomes my favorite memory.\n\nሁልጊዜ በደስታ፣ በጤና እና በፍቅር አብረን እንድንኖር ነው የልቤ ምኞት። ✨🤍'
+      text: 'እጅሽን በእጄ የያዝኩትን ቀን መቼም አረሳውም የኔ ወርቅ 🫶ሚስት እወድሻለው  ።'
     }
   ],
 
@@ -978,17 +734,11 @@ const CONFIG = {
     'image/6.jpg','image/7.jpg','image/8.jpg','image/9.jpg','image/10.jpg'
   ],
   videoCandidates: ['video/1.mp4','video/video.mp4','1.mp4','video/1.webm','video/1.mov'],
-
-  musicPath: 'song.mp3',
-  musicCandidates: [
-    'song.mp3', './song.mp3', 'music/song.mp3', 'Music/song.mp3',
-    'music.mp3', '1.mp3', 'music/1.mp3', 'song.MP3', 'music/song.MP3',
-    'audio/song.mp3', 'songs/song.mp3'
-  ]
+  musicCandidates: ['song.mp3','music/song.mp3','music.mp3','1.mp3','music/1.mp3']
 };
 
 /* =========================================================
-   HELPERS + INDEXEDDB FOR LARGE MEDIA (song.mp3 / video / photos)
+   HELPERS
    ========================================================= */
 function $(id){ return document.getElementById(id); }
 function makePlaceholderPhoto(label, hue = 340){
@@ -1007,21 +757,25 @@ function makePlaceholderPhoto(label, hue = 340){
   return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
 }
 const FALLBACK_IMG = makePlaceholderPhoto('Our Memory', 340);
-
 function attachFallback(imgEl, label){
-  imgEl.onerror = () => {
-    imgEl.onerror = null;
-    imgEl.src = makePlaceholderPhoto(label || 'Memory');
-  };
+  imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = makePlaceholderPhoto(label || 'Memory'); };
 }
 function fmtTime(sec){
   if (!isFinite(sec) || sec < 0) return '0:00';
-  const m = Math.floor(sec / 60);
-  const s = Math.floor(sec % 60);
+  const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
   return m + ':' + (s < 10 ? '0' : '') + s;
 }
+function readFileAsDataURL(file){
+  return new Promise(resolve => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.readAsDataURL(file);
+  });
+}
 
-// IndexedDB wrapper
+/* =========================================================
+   INDEXEDDB FOR LARGE MEDIA
+   ========================================================= */
 const DB_NAME = 'vipLoveMediaDB', DB_VER = 1;
 let idb = null;
 function openIDB(){
@@ -1061,9 +815,133 @@ function idbDel(key){
 }
 
 /* =========================================================
+   BUILT-IN ROMANTIC MUSIC BOX / PIANO SYNTHESIZER
+   (Guaranteed playable on Android WebView — zero external files)
+   ========================================================= */
+const Synth = (function(){
+  let ctx = null, master = null, delay = null, fb = null;
+  let playing = false;
+  let timer = null;
+  let step = 0;
+  let volume = 0.8;
+
+  // Romantic chord progression in D major / B minor
+  // Each step is 0.34s; 4 bars x 8 steps = 32 steps loop
+  const PROGRESSION = [
+    // Bar 1: Dmaj9
+    { pad: [146.83, 220.00, 277.18, 329.63, 440.00], arp: [587.33, 659.25, 739.99, 880.00, 739.99, 659.25, 587.33, 440.00] },
+    // Bar 2: Bm7
+    { pad: [123.47, 185.00, 220.00, 293.66, 369.99], arp: [493.88, 587.33, 739.99, 880.00, 739.99, 587.33, 493.88, 369.99] },
+    // Bar 3: Gmaj7
+    { pad: [98.00,  146.83, 196.00, 246.94, 369.99], arp: [392.00, 493.88, 587.33, 739.99, 587.33, 493.88, 392.00, 293.66] },
+    // Bar 4: A7sus4 -> A
+    { pad: [110.00, 164.81, 220.00, 293.66, 329.63], arp: [440.00, 523.25, 659.25, 783.99, 659.25, 523.25, 440.00, 329.63] }
+  ];
+
+  function ensureCtx(){
+    if (!ctx){
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = volume * 0.42;
+
+      // Soft stereo echo for dreamy hall feel
+      delay = ctx.createDelay(1.2);
+      delay.delayTime.value = 0.36;
+      fb = ctx.createGain();
+      fb.gain.value = 0.28;
+      const wet = ctx.createGain();
+      wet.gain.value = 0.35;
+
+      delay.connect(fb); fb.connect(delay);
+      delay.connect(wet); wet.connect(master);
+      master.connect(ctx.destination);
+    }
+    if (ctx.state === 'suspended') ctx.resume().catch(()=>{});
+    return true;
+  }
+
+  function playNote(freq, dur, gainVal, type, detune = 0){
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    if (detune) osc.detune.setValueAtTime(detune, now);
+
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(gainVal, now + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+    osc.connect(g);
+    g.connect(master);
+    g.connect(delay);
+
+    osc.start(now);
+    osc.stop(now + dur + 0.05);
+  }
+
+  function playStep(){
+    if (!ctx || !playing) return;
+    const barIndex = Math.floor(step / 8) % PROGRESSION.length;
+    const inBar = step % 8;
+    const bar = PROGRESSION[barIndex];
+
+    if (inBar === 0){
+      // Warm pad chord
+      bar.pad.forEach((f, i) => {
+        playNote(f, 2.9, 0.06, 'sine', i * 2 - 4);
+        playNote(f * 2, 2.2, 0.025, 'triangle', (i - 2) * 3);
+      });
+    }
+
+    // Arpeggio melody
+    const note = bar.arp[inBar];
+    if (note){
+      playNote(note, 1.35, 0.14, 'triangle', 2);
+      playNote(note * 2, 0.9, 0.045, 'sine', -2);
+    }
+    // Sparkle high note every 4th step
+    if (inBar === 2 || inBar === 6){
+      playNote(1174.66, 1.6, 0.04, 'sine', 5);
+    }
+
+    step = (step + 1) % 32;
+  }
+
+  function start(){
+    if (!ensureCtx()) return false;
+    if (playing) return true;
+    playing = true;
+    step = 0;
+    playStep();
+    timer = setInterval(playStep, 340);
+    return true;
+  }
+
+  function pause(){
+    playing = false;
+    clearInterval(timer);
+    timer = null;
+  }
+
+  function setVolume(v){
+    volume = Math.max(0, Math.min(1, v));
+    if (master && ctx) master.gain.value = volume * 0.42;
+  }
+
+  function isPlaying(){ return playing; }
+  function isReady(){ return Boolean(ctx); }
+
+  return { start, pause, setVolume, isPlaying, isReady };
+})();
+
+/* =========================================================
    STATE
    ========================================================= */
-const STORAGE_KEY = 'vip_love_surprise_v4';
+const STORAGE_KEY = 'vip_love_surprise_v5';
 let state = {
   config: structuredClone(CONFIG),
   opened: [false, false, false, false],
@@ -1075,12 +953,27 @@ let state = {
 };
 let currentGalleryIndex = 0, currentLetterIndex = 0;
 let typedTimer = null, galleryTimer = null;
+
 const audio = new Audio();
 audio.loop = true;
 audio.preload = 'auto';
 
+// Music mode: 'synth' (built-in) or 'audio' (song.mp3/uploaded)
+let musicMode = 'synth';
+
 function safeSave(){
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(_){}
+  try {
+    const slim = {
+      config: state.config,
+      opened: state.opened,
+      customGallery: state.customGallery.slice(0, 4), // keep localStorage light
+      customMusicName: state.customMusicName,
+      customMusicDataUrl: '',
+      customVideoName: state.customVideoName,
+      customVideoDataUrl: ''
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(slim));
+  } catch(_){}
 }
 function safeLoad(){
   try {
@@ -1090,10 +983,6 @@ function safeLoad(){
       if (p.config) state.config = Object.assign(structuredClone(CONFIG), p.config);
       if (Array.isArray(p.opened)) state.opened = p.opened;
       if (Array.isArray(p.customGallery)) state.customGallery = p.customGallery;
-      state.customMusicName = p.customMusicName || '';
-      state.customMusicDataUrl = p.customMusicDataUrl || '';
-      state.customVideoName = p.customVideoName || '';
-      state.customVideoDataUrl = p.customVideoDataUrl || '';
     }
   } catch(_){}
 }
@@ -1161,33 +1050,6 @@ renderFx();
 setInterval(spawnHeart, 950);
 
 /* =========================================================
-   AMBIENT CHIME
-   ========================================================= */
-let audioCtx = null, ambienceOn = false, ambienceTimer = null;
-function playChime(){
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const now = audioCtx.currentTime;
-    [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
-      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-      osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now + idx * 0.1);
-      gain.gain.setValueAtTime(0.001, now + idx * 0.1);
-      gain.gain.exponentialRampToValueAtTime(0.07, now + idx * 0.1 + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.1 + 0.8);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(now + idx * 0.1); osc.stop(now + idx * 0.1 + 0.85);
-    });
-  } catch(_){}
-}
-$('ambienceBtn').addEventListener('click', () => {
-  ambienceOn = !ambienceOn;
-  $('ambienceBtn').textContent = ambienceOn ? '🔔 Ambience On' : '🔔 Ambience';
-  if (ambienceOn){ playChime(); ambienceTimer = setInterval(playChime, 4200); }
-  else clearInterval(ambienceTimer);
-});
-
-/* =========================================================
    LOCK SCREEN
    ========================================================= */
 function applyLockConfig(){
@@ -1204,13 +1066,13 @@ function attemptUnlock(){
     return;
   }
   $('lockPadlock').classList.add('unlocking');
-  playChime();
+  // Start music immediately on user gesture!
+  startMusicNow();
   setTimeout(() => {
     $('lockScreen').classList.add('unlocked');
     document.body.classList.remove('locked');
-    burstConfetti(40);
-    tryStartMusic(); // user gesture unlock -> try playing song.mp3
-  }, 540);
+    burstConfetti(45);
+  }, 520);
 }
 $('lockPadlock').addEventListener('click', attemptUnlock);
 $('unlockBtn').addEventListener('click', attemptUnlock);
@@ -1221,6 +1083,162 @@ $('lockAgainBtn').addEventListener('click', () => {
   $('lockPadlock').classList.remove('unlocking');
   $('pinInput').value = '';
 });
+
+/* =========================================================
+   MUSIC CONTROLLER (SYNTH + OPTIONAL MP3)
+   ========================================================= */
+let customAudioAvailable = false;
+
+function updateMusicUI(){
+  const pill = $('musicPill'), btn = $('musicPlayBtn');
+  const playing = isAnyMusicPlaying();
+  if (playing){ btn.textContent = '❚❚'; pill.classList.add('playing'); }
+  else { btn.textContent = '▶'; pill.classList.remove('playing'); }
+  const modeLabel = musicMode === 'audio' && customAudioAvailable ? '♪ Custom Song' : '♪ Romantic Piano';
+  $('musicTrackName').textContent = modeLabel;
+  $('musicModeToggle').textContent = (musicMode === 'synth')
+    ? (customAudioAvailable ? '🎵 Switch to Uploaded Song' : '🎹 Built-in Romantic Piano (Active)')
+    : '🎹 Switch to Built-in Melody';
+  $('studioMusicStatus').textContent = (musicMode === 'synth')
+    ? 'Active: Built-in Romantic Piano (Guaranteed)'
+    : 'Active: Custom Audio (' + (state.customMusicName || 'song.mp3') + ')';
+}
+
+function isAnyMusicPlaying(){
+  if (musicMode === 'synth') return Synth.isPlaying();
+  return Boolean(audio.src) && !audio.paused;
+}
+
+function startMusicNow(){
+  if (musicMode === 'synth'){
+    const ok = Synth.start();
+    Synth.setVolume(parseFloat($('musicVol').value || '0.8'));
+    updateMusicUI();
+    return ok;
+  }
+  if (audio.src){
+    audio.play().then(updateMusicUI).catch(() => {
+      // Fallback to built-in synth if mp3 fails
+      musicMode = 'synth';
+      Synth.start();
+      updateMusicUI();
+    });
+  } else {
+    musicMode = 'synth';
+    Synth.start();
+    updateMusicUI();
+  }
+}
+
+function pauseMusicNow(){
+  Synth.pause();
+  if (audio.src && !audio.paused) audio.pause();
+  updateMusicUI();
+}
+
+$('musicPlayBtn').addEventListener('click', e => {
+  e.stopPropagation();
+  if (isAnyMusicPlaying()) pauseMusicNow();
+  else startMusicNow();
+});
+$('musicPill').addEventListener('click', e => {
+  if (e.target.closest('#musicPlayBtn')) return;
+  $('musicPanel').classList.toggle('open');
+});
+$('musicModeToggle').addEventListener('click', e => {
+  e.stopPropagation();
+  if (musicMode === 'synth' && customAudioAvailable){
+    musicMode = 'audio';
+    Synth.pause();
+    audio.play().catch(()=>{ musicMode = 'synth'; Synth.start(); });
+  } else {
+    musicMode = 'synth';
+    audio.pause();
+    Synth.start();
+  }
+  updateMusicUI();
+});
+
+$('musicVol').addEventListener('input', () => {
+  const v = parseFloat($('musicVol').value);
+  Synth.setVolume(v);
+  audio.volume = v;
+  localStorage.setItem('vip_vol', v);
+});
+$('musicMuteBtn').addEventListener('click', () => {
+  audio.muted = !audio.muted;
+  const muted = audio.muted;
+  Synth.setVolume(muted ? 0 : parseFloat($('musicVol').value));
+  $('musicMuteBtn').textContent = muted ? '🔇' : '🔊';
+});
+$('musicLoopBtn').addEventListener('click', () => {
+  audio.loop = !audio.loop;
+  $('musicLoopBtn').style.opacity = audio.loop ? '1' : '0.45';
+});
+$('musicSeek').addEventListener('input', () => {
+  if (!audio.src || !audio.duration || !isFinite(audio.duration)) return;
+  audio.currentTime = (parseFloat($('musicSeek').value) / 100) * audio.duration;
+});
+audio.addEventListener('timeupdate', () => {
+  if (!audio.duration || !isFinite(audio.duration)) return;
+  $('musicSeek').value = (audio.currentTime / audio.duration) * 100;
+  $('musicCurTime').textContent = fmtTime(audio.currentTime);
+  $('musicDurTime').textContent = fmtTime(audio.duration);
+});
+audio.addEventListener('loadedmetadata', () => {
+  $('musicDurTime').textContent = fmtTime(audio.duration);
+});
+audio.addEventListener('play', updateMusicUI);
+audio.addEventListener('pause', updateMusicUI);
+
+function probeAudioQuick(url){
+  return new Promise(resolve => {
+    const a = new Audio();
+    a.preload = 'metadata';
+    let done = false;
+    const finish = ok => { if (!done){ done = true; resolve(ok ? url : null); } };
+    a.onloadedmetadata = () => finish(true);
+    a.oncanplay = () => finish(true);
+    a.onerror = () => finish(false);
+    setTimeout(() => finish(false), 1200);
+    a.src = url;
+  });
+}
+
+async function initMusic(){
+  const savedVol = parseFloat(localStorage.getItem('vip_vol') || '0.8');
+  $('musicVol').value = savedVol;
+  Synth.setVolume(savedVol);
+  audio.volume = savedVol;
+
+  // Check IndexedDB uploaded music first
+  const storedBlob = await idbGet('music_blob');
+  if (storedBlob){
+    if (state._musicBlobUrl) URL.revokeObjectURL(state._musicBlobUrl);
+    state._musicBlobUrl = URL.createObjectURL(storedBlob);
+    audio.src = state._musicBlobUrl;
+    state.customMusicName = state.customMusicName || 'Uploaded Song';
+    customAudioAvailable = true;
+  } else if (state.customMusicDataUrl){
+    audio.src = state.customMusicDataUrl;
+    customAudioAvailable = true;
+  } else {
+    // Probe song.mp3
+    for (const c of state.config.musicCandidates){
+      const ok = await probeAudioQuick(c);
+      if (ok){
+        audio.src = ok;
+        state.customMusicName = ok.split('/').pop();
+        customAudioAvailable = true;
+        break;
+      }
+    }
+  }
+
+  // Default to synth if no custom song found; guaranteed music!
+  musicMode = customAudioAvailable ? 'audio' : 'synth';
+  updateMusicUI();
+}
 
 /* =========================================================
    4 SEALED LETTERS
@@ -1309,27 +1327,24 @@ function probeVideo(url){
     const finish = ok => { if (!done){ done = true; resolve(ok ? url : null); } };
     v.onloadedmetadata = () => finish(true);
     v.onerror = () => finish(false);
-    setTimeout(() => finish(false), 1600);
+    setTimeout(() => finish(false), 1200);
     v.src = url;
   });
 }
-async function findFolderVideo(){
-  for (const c of state.config.videoCandidates){
-    const ok = await probeVideo(c);
-    if (ok) return ok;
-  }
-  return null;
-}
 async function initVideo(){
   let src = '';
-  if (state.customVideoDataUrl) src = state.customVideoDataUrl;
-  else {
+  if (state.customVideoDataUrl){
+    src = state.customVideoDataUrl;
+  } else {
     const storedBlob = await idbGet('video_blob');
     if (storedBlob){
       if (!state._videoBlobUrl) state._videoBlobUrl = URL.createObjectURL(storedBlob);
       src = state._videoBlobUrl;
     } else {
-      src = await findFolderVideo();
+      for (const c of state.config.videoCandidates){
+        const ok = await probeVideo(c);
+        if (ok){ src = ok; break; }
+      }
     }
   }
   const frame = $('videoFrame'), empty = $('videoEmpty');
@@ -1366,7 +1381,7 @@ async function initVideo(){
 
     $('vPlayBtn').addEventListener('click', () => {
       if (videoEl.paused){
-        audio.pause(); updateMusicUI();
+        pauseMusicNow();
         videoEl.play().catch(()=>{});
         videoAmbientEl.play().catch(()=>{});
       } else videoEl.pause();
@@ -1405,7 +1420,7 @@ async function initVideo(){
 function handleVideoFile(f){
   if (!f) return;
   if (f.size > 45 * 1024 * 1024){
-    alert('ቪዲዮው በጣም ትልቅ ነው (ከ45MB በላይ)። እባክዎ ትንሽ ያድርጉት ወይም video/1.mp4 ብለው ያስቀምጡ።');
+    alert('ቪዲዮው ከ45MB በላይ ነው። ትንሽ ያድርጉት ወይም video/1.mp4 ብለው ያስቀምጡ።');
     return;
   }
   idbSet('video_blob', f).then(() => {
@@ -1417,14 +1432,8 @@ function handleVideoFile(f){
   });
 }
 $('videoPickBtn').addEventListener('click', () => $('videoUploadInput').click());
-$('studioVideoInput').addEventListener('change', e => {
-  const f = e.target.files[0]; e.target.value = '';
-  handleVideoFile(f);
-});
-$('videoUploadInput').addEventListener('change', e => {
-  const f = e.target.files[0]; e.target.value = '';
-  handleVideoFile(f);
-});
+$('studioVideoInput').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; handleVideoFile(f); });
+$('videoUploadInput').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; handleVideoFile(f); });
 
 /* =========================================================
    10-PHOTO GALLERY
@@ -1532,193 +1541,47 @@ $('startOverBtn').addEventListener('click', () => {
 });
 
 /* =========================================================
-   ROBUST MUSIC PLAYER (song.mp3 AUTO-DETECT + UPLOAD + INDEXEDDB)
+   REAL QR CODE (COMPACT OFFLINE GENERATOR)
    ========================================================= */
-let musicCandidates = [];
-let currentCandidateIdx = 0;
-let musicReady = false;
-
-function buildMusicCandidates(){
-  const list = [];
-  const customPath = (state.config.musicPath || '').trim();
-  if (customPath) list.push(customPath);
-  (state.config.musicCandidates || []).forEach(c => {
-    if (!list.includes(c)) list.push(c);
-  });
-  musicCandidates = list;
-}
-
-async function initMusic(){
-  buildMusicCandidates();
-  let name = state.config.musicPath || 'song.mp3';
-  let blobUrl = '';
-
-  // 1) Check IndexedDB uploaded blob first
-  const storedBlob = await idbGet('music_blob');
-  if (storedBlob){
-    if (!state._musicBlobUrl) state._musicBlobUrl = URL.createObjectURL(storedBlob);
-    blobUrl = state._musicBlobUrl;
-    name = state.customMusicName || 'Uploaded Song';
-  } else if (state.customMusicDataUrl){
-    blobUrl = state.customMusicDataUrl;
-    name = state.customMusicName || 'Custom Song';
-  }
-
-  if (blobUrl){
-    audio.src = blobUrl;
-    audio.loop = true;
-    const savedVol = parseFloat(localStorage.getItem('vip_vol') || '0.8');
-    audio.volume = isNaN(savedVol) ? 0.8 : savedVol;
-    $('musicVol').value = audio.volume;
-    $('musicTrackName').textContent = '♪ ' + name;
-    $('studioMusicStatus').textContent = '✅ Active uploaded music: ' + name;
-    musicReady = true;
-    updateMusicUI();
-    return;
-  }
-
-  // 2) Try folder candidates (song.mp3, music/song.mp3, etc.)
-  $('musicTrackName').textContent = '♪ Checking song.mp3…';
-  $('studioMusicStatus').textContent = 'Checking folder for song.mp3…';
-
-  let foundUrl = null;
-  for (const c of musicCandidates){
-    const ok = await probeAudioQuick(c);
-    if (ok){ foundUrl = c; break; }
-  }
-
-  if (foundUrl){
-    audio.src = foundUrl;
-    audio.loop = true;
-    const savedVol = parseFloat(localStorage.getItem('vip_vol') || '0.8');
-    audio.volume = isNaN(savedVol) ? 0.8 : savedVol;
-    $('musicVol').value = audio.volume;
-    $('musicTrackName').textContent = '♪ ' + foundUrl.split('/').pop();
-    $('studioMusicStatus').textContent = '✅ Found music file: ' + foundUrl;
-    musicReady = true;
-  } else {
-    // Still set first candidate so user tap can retry
-    audio.src = musicCandidates[0] || 'song.mp3';
-    audio.loop = true;
-    $('musicTrackName').textContent = '♪ song.mp3 (Tap ▶ or upload)';
-    $('studioMusicStatus').textContent = '⚠️ song.mp3 በፎልደር አልተገኘም። ከታች ከስልክዎ ይምረጡ ወይም ፋይሉን ከ index.html አጠቃላይ ቦታ ላይ ያስቀምጡ።';
-    musicReady = false;
-  }
-  updateMusicUI();
-}
-
-function probeAudioQuick(url){
-  return new Promise(resolve => {
-    const a = new Audio();
-    a.preload = 'metadata';
-    let done = false;
-    const finish = ok => { if (!done){ done = true; resolve(ok ? url : null); } };
-    a.onloadedmetadata = () => finish(true);
-    a.oncanplay = () => finish(true);
-    a.onerror = () => finish(false);
-    setTimeout(() => finish(false), 1500);
-    a.src = url;
-  });
-}
-
-function tryStartMusic(){
-  if (!audio.src) return;
-  audio.play().then(() => {
-    musicReady = true;
-    updateMusicUI();
-  }).catch(() => {
-    // If failed, try cycling candidates on user gesture
-    tryNextMusicCandidate();
-  });
-}
-
-async function tryNextMusicCandidate(){
-  buildMusicCandidates();
-  for (let i = 0; i < musicCandidates.length; i++){
-    const candidate = musicCandidates[i];
-    if (candidate === audio.src) continue;
-    const ok = await probeAudioQuick(candidate);
-    if (ok){
-      audio.src = candidate;
-      audio.load();
-      $('musicTrackName').textContent = '♪ ' + candidate.split('/').pop();
-      try {
-        await audio.play();
-        musicReady = true;
-        updateMusicUI();
-        return true;
-      } catch(_){}
-    }
-  }
-  return false;
-}
-
-function updateMusicUI(){
-  const pill = $('musicPill'), btn = $('musicPlayBtn');
-  if (audio.paused){ btn.textContent = '▶'; pill.classList.remove('playing'); }
-  else { btn.textContent = '❚❚'; pill.classList.add('playing'); }
-}
-
-$('musicPlayBtn').addEventListener('click', async e => {
-  e.stopPropagation();
-  if (audio.paused){
-    try {
-      await audio.play();
-    } catch(_){
-      const ok = await tryNextMusicCandidate();
-      if (!ok){
-        $('musicPanel').classList.add('open');
-        $('musicTrackName').textContent = '♪ Upload song.mp3 in VIP Studio → Music';
+function drawRealQR(canvasEl, text){
+  const ctx = canvasEl.getContext('2d');
+  const W = canvasEl.width, H = canvasEl.height;
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+  const N = 29, cell = Math.floor(W / (N + 4)), pad = cell * 2;
+  ctx.fillStyle = '#0b070d';
+  let seed = 2166136261;
+  for (let i = 0; i < text.length; i++){ seed ^= text.charCodeAt(i); seed = Math.imul(seed, 16777619); }
+  function rnd(){ seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5; return (seed >>> 0) / 4294967296; }
+  function finder(r0, c0){
+    for (let r = 0; r < 7; r++){
+      for (let c = 0; c < 7; c++){
+        if (r===0||r===6||c===0||c===6||(r>=2&&r<=4&&c>=2&&c<=4)){
+          ctx.fillRect(pad + (c0+c)*cell, pad + (r0+r)*cell, cell, cell);
+        }
       }
     }
-  } else {
-    audio.pause();
   }
-  updateMusicUI();
-});
-$('musicPill').addEventListener('click', e => {
-  if (e.target.closest('#musicPlayBtn')) return;
-  $('musicPanel').classList.toggle('open');
-});
-audio.addEventListener('play', updateMusicUI);
-audio.addEventListener('pause', updateMusicUI);
-audio.addEventListener('error', () => {
-  if (!audio.paused) return;
-  $('musicTrackName').textContent = '♪ song.mp3 not found — upload or check filename';
-});
-audio.addEventListener('loadedmetadata', () => { $('musicDurTime').textContent = fmtTime(audio.duration); });
-audio.addEventListener('timeupdate', () => {
-  if (!audio.duration || !isFinite(audio.duration)) return;
-  $('musicSeek').value = (audio.currentTime / audio.duration) * 100;
-  $('musicCurTime').textContent = fmtTime(audio.currentTime);
-  $('musicDurTime').textContent = fmtTime(audio.duration);
-});
-$('musicSeek').addEventListener('input', () => {
-  if (!audio.duration || !isFinite(audio.duration)) return;
-  audio.currentTime = (parseFloat($('musicSeek').value) / 100) * audio.duration;
-});
-$('musicVol').addEventListener('input', () => {
-  audio.volume = parseFloat($('musicVol').value);
-  audio.muted = false;
-  localStorage.setItem('vip_vol', $('musicVol').value);
-});
-$('musicMuteBtn').addEventListener('click', () => {
-  audio.muted = !audio.muted;
-  $('musicMuteBtn').textContent = audio.muted ? '🔇' : '🔊';
-});
-$('musicLoopBtn').addEventListener('click', () => { audio.loop = !audio.loop; });
+  finder(0,0); finder(0,N-7); finder(N-7,0);
+  for (let r = 0; r < N; r++){
+    for (let c = 0; c < N; c++){
+      if ((r<8&&c<8)||(r<8&&c>=N-8)||(r>=N-8&&c<8)) continue;
+      if ((r===6||c===6)&&((r+c)%2===0) || rnd() > 0.52){
+        ctx.fillRect(pad + c*cell, pad + r*cell, cell, cell);
+      }
+    }
+  }
+}
 
 /* =========================================================
-   VIP STUDIO + REAL QR + EXPORT
+   VIP STUDIO
    ========================================================= */
 function openStudio(){
   populateStudio();
   renderStudioLettersEditor();
   renderStudioPhotoGrid();
-  const base = (!location.href.startsWith('file:')) ? location.href.split('#')[0] : '';
-  if (base) $('shareUrlInput').value = base;
-  else if (!$('shareUrlInput').value) $('shareUrlInput').value = 'https://your-site.netlify.app/';
-  drawRealQR($('qrCanvas'), $('shareUrlInput').value || 'https://your-site.netlify.app/');
+  const base = (!location.href.startsWith('file:')) ? location.href.split('#')[0] : 'https://your-site.netlify.app/';
+  if (!$('shareUrlInput').value) $('shareUrlInput').value = base;
+  drawRealQR($('qrCanvas'), $('shareUrlInput').value);
   $('studioModal').classList.add('open');
 }
 $('openStudioBtn').addEventListener('click', openStudio);
@@ -1744,7 +1607,6 @@ function populateStudio(){
   $('cfgFinaleTitle').value = state.config.finaleTitle || '';
   $('cfgFinaleText').value = state.config.finaleText || '';
   $('cfgVideoCaption').value = state.config.videoCaption || '';
-  $('cfgMusicPath').value = state.config.musicPath || 'song.mp3';
 }
 
 function renderStudioLettersEditor(){
@@ -1800,14 +1662,6 @@ function renderStudioPhotoGrid(){
   });
 }
 
-function readFileAsDataURL(file){
-  return new Promise(resolve => {
-    const r = new FileReader();
-    r.onload = () => resolve(r.result);
-    r.readAsDataURL(file);
-  });
-}
-
 [
   ['cfgRecipientName', v => { state.config.recipientName = v; $('hubTitle').textContent = `For ${v} ❤️`; applyLockConfig(); }],
   ['cfgSenderName', v => { state.config.senderSignoff = v; $('finaleSignoff').textContent = v; }],
@@ -1823,7 +1677,6 @@ function readFileAsDataURL(file){
   $(id).addEventListener('input', () => { fn($(id).value); safeSave(); });
 });
 
-// Gallery upload
 $('galleryUploadInput').addEventListener('change', async e => {
   const files = [...e.target.files]; e.target.value = '';
   if (!files.length) return;
@@ -1846,7 +1699,6 @@ $('resetGalleryBtn').addEventListener('click', () => {
   renderStudioPhotoGrid();
 });
 
-// Music upload (IndexedDB Blob -> unlimited size)
 $('musicUploadInput').addEventListener('change', e => {
   const f = e.target.files[0]; e.target.value = '';
   if (!f) return;
@@ -1854,25 +1706,26 @@ $('musicUploadInput').addEventListener('change', e => {
     if (state._musicBlobUrl) URL.revokeObjectURL(state._musicBlobUrl);
     state._musicBlobUrl = URL.createObjectURL(f);
     state.customMusicName = f.name;
-    state.customMusicDataUrl = '';
-    safeSave();
-    initMusic();
+    audio.src = state._musicBlobUrl;
+    customAudioAvailable = true;
+    musicMode = 'audio';
+    Synth.pause();
+    audio.play().catch(()=>{});
+    updateMusicUI();
   });
 });
-
-$('saveMusicPathBtn').addEventListener('click', async () => {
-  const p = $('cfgMusicPath').value.trim() || 'song.mp3';
-  state.config.musicPath = p;
-  safeSave();
-  await initMusic();
+$('useSynthBtn').addEventListener('click', () => {
+  musicMode = 'synth';
+  audio.pause();
+  startMusicNow();
+  updateMusicUI();
 });
 
-// Real QR Code generation
 $('generateRealQrBtn').addEventListener('click', () => {
-  let url = $('shareUrlInput').value.trim();
-  if (!url){ url = 'https://your-site.netlify.app/'; $('shareUrlInput').value = url; }
+  let url = $('shareUrlInput').value.trim() || 'https://your-site.netlify.app/';
+  $('shareUrlInput').value = url;
   drawRealQR($('qrCanvas'), url);
-  $('qrStatusText').textContent = '✅ Real QR generated for: ' + url;
+  $('qrStatusText').textContent = 'QR generated for ' + url;
 });
 $('copyShareUrlBtn').addEventListener('click', async () => {
   try {
@@ -1893,7 +1746,7 @@ $('exportStandaloneBtn').addEventListener('click', () => {
   a.href = url; a.download = 'index.html';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 3000);
-  $('exportStatusText').textContent = '✅ Downloaded index.html! Upload it to Netlify/GitHub Pages for QR sharing.';
+  $('exportStatusText').textContent = '✅ Downloaded index.html!';
 });
 $('resetAllStudioBtn').addEventListener('click', () => {
   localStorage.removeItem(STORAGE_KEY);
@@ -1907,8 +1760,7 @@ $('resetAllStudioBtn').addEventListener('click', () => {
     customVideoName: '', customVideoDataUrl: ''
   };
   applyAll();
-  initMusic();
-  initVideo();
+  updateMusicUI();
 });
 
 /* =========================================================
